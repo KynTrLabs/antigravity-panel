@@ -1,0 +1,4022 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Hesap &amp; Kota Paneli</title>
+  <style>
+    :root {
+      --bg: #08090c;
+      --surface: #111318;
+      --surface-2: #161922;
+      --surface-3: #1d212d;
+      --border: #232734;
+      --border-strong: #323848;
+      --text: #f2f4f8;
+      --text-soft: #c5ccd9;
+      --muted: #848e9f;
+      --accent: #4f7cff;
+      --accent-hover: #3b68f5;
+      --accent-soft: rgba(79, 124, 255, 0.13);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-border: rgba(16, 185, 129, 0.32);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.34);
+      --red: #f43f5e;
+      --red-bg: rgba(244, 63, 94, 0.12);
+      --red-border: rgba(244, 63, 94, 0.36);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --font-sans: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { color-scheme: dark; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 420px at 50% -120px, rgba(79, 124, 255, 0.11), transparent 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, transparent 220px);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 32px 22px 64px;
+    }
+
+    /* Header / Command Bar */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(79, 124, 255, 0.22), rgba(79, 124, 255, 0.06));
+      border: 1px solid rgba(79, 124, 255, 0.35);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-mark svg {
+      width: 20px;
+      height: 20px;
+      color: #8fb0ff;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .title-group .sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-lang {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 8px 10px;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-soft);
+      padding: 8px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      line-height: 1.2;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--surface-3);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-weight: 550;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.28);
+      background: rgba(244, 63, 94, 0.08);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: rgba(244, 63, 94, 0.55);
+      color: #ffe4e6;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .notif-on {
+      border-color: var(--green-border);
+      color: #a7f3d0;
+      background: var(--green-bg);
+    }
+
+    /* Telemetry Status Bar */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .pill.green { color: #6ee7b7; background: var(--green-bg); border-color: var(--green-border); }
+    .pill.amber { color: #fcd34d; background: var(--amber-bg); border-color: var(--amber-border); }
+    .pill.red { color: #fda4af; background: var(--red-bg); border-color: var(--red-border); }
+    .pill.blue { color: #93c5fd; background: var(--accent-soft); border-color: rgba(79, 124, 255, 0.36); }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex: 0 0 auto;
+    }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+
+    .refresh-stamp {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .refresh-stamp strong {
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    /* Notice Banner */
+    .banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(245, 158, 11, 0.05));
+      border: 1px solid var(--amber-border);
+      color: #fde68a;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .banner code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #fef3c7;
+    }
+
+    .banner.show { display: block; }
+
+    /* Profile Cards */
+    .profiles-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card.active {
+      background: linear-gradient(180deg, rgba(79, 124, 255, 0.055) 0%, var(--surface) 140px);
+      border-color: rgba(79, 124, 255, 0.45);
+      box-shadow: 0 0 0 1px rgba(79, 124, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(147, 197, 253, 0.16);
+    }
+
+    .card.active::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), #7ea3ff, transparent);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .profile-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-name {
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .profile-meta {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+
+    .profile-meta strong {
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Quota & Countdown Telemetry Grid */
+    .quota-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 760px) {
+      .quota-box { grid-template-columns: 1fr; }
+    }
+
+    .quota-panel,
+    .reset-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quota-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+
+    .quota-pct-readout {
+      font-size: 26px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #0a0c10;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.045);
+      align-items: center;
+    }
+
+    .quick-row span {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .countdown-val {
+      font-size: 21px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      margin: 4px 0 2px;
+    }
+
+    .countdown-ready { color: #6ee7b7; }
+
+    .live-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      vertical-align: middle;
+    }
+
+    .live-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .usage-groups {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .usage-groups { grid-template-columns: 1fr; }
+    }
+
+    .usage-group {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .usage-group-title {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .usage-limit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .usage-limit-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .usage-limit-name {
+      color: var(--text-soft);
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .usage-limit-sub {
+      color: var(--muted);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .usage-limit-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 0 0 auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .usage-limit-pct {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .usage-ring {
+      width: 18px;
+      height: 18px;
+      transform: rotate(-90deg);
+      flex: 0 0 auto;
+    }
+
+    .usage-set-btn {
+      padding: 2px 7px;
+      font-size: 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .usage-set-btn:hover:not(:disabled) {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface-3);
+    }
+
+    .edit-weekly-grid {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 8px;
+    }
+
+    .pool-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pool-row {
+      display: grid;
+      grid-template-columns: minmax(110px, 1.25fr) minmax(60px, 1.1fr) auto auto;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+    }
+
+    .pool-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .pool-name {
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .limit-tag {
+      font-size: 10px;
+      font-weight: 550;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .limit-tag.weekly {
+      color: #fcd34d;
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+    }
+
+    .limit-tag.short {
+      color: #93c5fd;
+      border-color: rgba(79, 124, 255, 0.34);
+      background: var(--accent-soft);
+    }
+
+    .weekly-box {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .weekly-box-val {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-soft);
+    }
+
+    .weekly-box-val.countdown-ready { color: #6ee7b7; }
+
+    .progress-track.mini { height: 5px; }
+
+    .pool-pct {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      text-align: right;
+      color: var(--text);
+    }
+
+    .pool-reset {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 560px) {
+      .pool-row { grid-template-columns: minmax(80px, 1fr) auto auto; }
+      .pool-row .progress-track { display: none; }
+    }
+
+    .model-details {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .model-details summary {
+      cursor: pointer;
+      user-select: none;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .model-list {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .model-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+    }
+
+    .model-row span:first-child { color: var(--text-soft); }
+
+    .model-row span:last-child {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 10, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 490px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-modal);
+      animation: modalIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal h2 {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="number"],
+    .field input[type="datetime-local"] {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.18);
+      outline: none;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      max-width: 420px;
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-size: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.ok { border-color: var(--green-border); color: #a7f3d0; }
+    .toast.err { border-color: var(--red-border); color: #fecdd3; }
+
+    /* Switch confirmation / progress modal */
+    .switch-steps {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .switch-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .switch-step .step-icon {
+      width: 18px;
+      text-align: center;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .switch-step.active {
+      color: var(--text);
+      border-color: rgba(79, 124, 255, 0.6);
+      background: rgba(79, 124, 255, 0.11);
+    }
+
+    .switch-step.done {
+      color: #a7f3d0;
+      border-color: var(--green-border);
+    }
+
+    .switch-step.skipped { opacity: 0.68; }
+
+    .switch-step.error {
+      color: #fecdd3;
+      border-color: var(--red-border);
+      background: var(--red-bg);
+    }
+
+    .switch-progress {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+
+    .switch-progress-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: 13px;
+    }
+
+    .switch-progress-label { font-weight: 600; color: var(--text); }
+
+    .switch-progress-pct {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .switch-progress-track {
+      width: 100%;
+      height: 12px;
+      background: #0d1016;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .switch-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b68f5, #7ea3ff);
+      transition: width 0.25s ease;
+    }
+
+    .switch-progress.indeterminate .switch-progress-fill {
+      width: 35% !important;
+      animation: switchIndeterminate 1.1s ease-in-out infinite;
+    }
+
+    @keyframes switchIndeterminate {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(310%); }
+    }
+
+    .switch-progress.verifying .switch-progress-fill {
+      width: 100% !important;
+      background-color: #3b68f5;
+      background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.26) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.26) 50%,
+        rgba(255, 255, 255, 0.26) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 20px 20px;
+      animation: switchStripes 0.8s linear infinite;
+    }
+
+    @keyframes switchStripes {
+      0% { background-position: 0 0; }
+      100% { background-position: 20px 0; }
+    }
+
+    .switch-progress.done .switch-progress-fill {
+      width: 100% !important;
+      background: var(--green);
+    }
+
+    .switch-progress.done .switch-progress-pct { color: #6ee7b7; }
+
+    .switch-progress.error .switch-progress-track {
+      border-color: var(--red-border);
+    }
+
+    .switch-progress.error .switch-progress-fill {
+      width: 100% !important;
+      background: var(--red);
+    }
+
+    .switch-progress.error .switch-progress-pct { color: #fda4af; }
+
+    .switch-progress-stats {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .switch-progress-stats:empty { display: none; }
+
+    .switch-progress-hint {
+      margin-top: 7px;
+      font-size: 11.5px;
+      color: #fcd34d;
+      display: none;
+    }
+
+    .switch-progress-hint.show { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .modal,
+      .switch-progress.indeterminate .switch-progress-fill,
+      .switch-progress.verifying .switch-progress-fill { animation: none; }
+      .switch-progress.indeterminate .switch-progress-fill { transform: none; }
+      .switch-progress-fill,
+      .progress-fill { transition: none; }
+    }
+
+    .switch-warning {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #fcd34d;
+      display: none;
+    }
+
+    .switch-warning.show { display: block; }
+
+    .switch-error {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--red-border);
+      background: var(--red-bg);
+      color: #fecdd3;
+      font-size: 12.5px;
+      display: none;
+    }
+
+    .switch-error.show { display: block; }
+
+    .switch-summary {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #a7f3d0;
+      display: none;
+    }
+
+    .switch-summary.show { display: block; }
+
+    /* In-page dismissible reset notification toasts */
+    .notif-toasts {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 120;
+      max-width: min(390px, calc(100vw - 40px));
+    }
+
+    .notif-toast {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 13px 12px 15px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--green-border);
+      color: #a7f3d0;
+      font-size: 13px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .notif-toast span { flex: 1; }
+
+    .notif-close {
+      padding: 0 6px;
+      line-height: 1.2;
+      font-size: 16px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      opacity: 0.75;
+    }
+
+    .notif-close:hover:not(:disabled) {
+      opacity: 1;
+      background: transparent;
+      border: none;
+    }
+
+    /* Recommendation Strip */
+    .recommend-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.09), rgba(79, 124, 255, 0.06));
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .recommend-bar.show { display: flex; }
+
+    .recommend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      flex: 1;
+    }
+
+    .recommend-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .recommend-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .recommend-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Status bar right controls */
+    .status-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .view-toggle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: #0a0c11;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.04);
+      isolation: isolate;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .view-toggle[data-mode="cards"] {
+      border-color: rgba(79, 124, 255, 0.36);
+    }
+
+    .view-toggle[data-mode="compact"] {
+      border-color: rgba(16, 185, 129, 0.36);
+    }
+
+    .view-toggle-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      height: calc(100% - 6px);
+      width: 66px;
+      border-radius: 999px;
+      z-index: 0;
+      pointer-events: none;
+      background: rgba(79, 124, 255, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.32);
+      transition:
+        transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        width 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .view-toggle[data-mode="compact"] .view-toggle-thumb {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(110, 231, 183, 0.34);
+    }
+
+    .view-toggle button {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 550;
+      border-radius: 999px;
+      gap: 6px;
+      transition: color 0.25s ease, transform 0.2s ease;
+    }
+
+    .view-toggle button:hover:not(:disabled) {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-soft);
+    }
+
+    .view-toggle button:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .view-toggle button.active {
+      background: transparent;
+      color: #ffffff;
+    }
+
+    .vt-icon {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+    }
+
+    .view-toggle button.active .vt-icon-cards {
+      color: #93c5fd;
+      transform: scale(1.1);
+    }
+
+    .view-toggle button.active .vt-icon-cards .vt-c1 {
+      animation: vtCardLiftTop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .view-toggle button.active .vt-icon-cards .vt-c2 {
+      animation: vtCardLiftBot 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes vtCardLiftTop {
+      0% { transform: translateY(1.8px) scaleY(0.75); }
+      60% { transform: translateY(-1px) scaleY(1.06); }
+      100% { transform: translateY(0) scaleY(1); }
+    }
+
+    @keyframes vtCardLiftBot {
+      0% { transform: translateY(-1.8px) scaleY(0.75); }
+      60% { transform: translateY(1px) scaleY(1.06); }
+      100% { transform: translateY(0) scaleY(1); }
+    }
+
+    .view-toggle button.active .vt-icon-compact {
+      color: #6ee7b7;
+      transform: scale(1.1);
+    }
+
+    .view-toggle button.active .vt-icon-compact .vt-l1 { animation: vtLineSnap 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }
+    .view-toggle button.active .vt-icon-compact .vt-l2 { animation: vtLineSnap 0.36s cubic-bezier(0.22, 1, 0.36, 1) 55ms both; }
+    .view-toggle button.active .vt-icon-compact .vt-l3 { animation: vtLineSnap 0.36s cubic-bezier(0.22, 1, 0.36, 1) 110ms both; }
+
+    @keyframes vtLineSnap {
+      0% { opacity: 0.35; transform: translateX(-3px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Choreographed Card & Compact Entrance Animations (matte, no flash/glow) */
+    .card.anim-card-in {
+      animation: cardUnfoldIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms) both;
+    }
+
+    @keyframes cardUnfoldIn {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .compact-table.anim-compact-in {
+      animation: compactSnapIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes compactSnapIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .compact-row.anim-row-in {
+      animation: compactRowGlide 0.32s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms) both;
+    }
+
+    @keyframes compactRowGlide {
+      0% { opacity: 0; transform: translateX(-12px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view-toggle-thumb,
+      .vt-icon,
+      .card.anim-card-in,
+      .compact-table.anim-compact-in,
+      .compact-row.anim-row-in {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Compact Table View */
+    .compact-table {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .compact-row {
+      display: grid;
+      grid-template-columns: minmax(170px, 1.35fr) minmax(130px, 1fr) minmax(130px, 1fr) minmax(120px, 0.9fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .compact-row:last-child { border-bottom: none; }
+
+    .compact-row.compact-head {
+      background: var(--surface-2);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+      padding: 9px 16px;
+    }
+
+    .compact-row.active {
+      background: rgba(79, 124, 255, 0.06);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .compact-name-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .compact-name-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .compact-email {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .compact-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .compact-metric-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .compact-countdown {
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 820px) {
+      .compact-row.compact-head { display: none; }
+      .compact-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.045);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 20px 14px 48px; }
+      .card { padding: 16px; }
+      footer { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L4 19h4.2l3.8-8.2L15.8 19H20L12 3z"/>
+            <path d="M8.5 14.5h7"/>
+          </svg>
+        </div>
+        <div class="title-group">
+          <h1 data-i18n="app_title">Antigravity Hesap &amp; Kota Paneli</h1>
+          <div class="sub" data-i18n="app_subtitle">Yerel kontrol paneli (127.0.0.1) — Hesap oturumu geçişi ve canlı kota takibi</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnLang" class="btn-lang" type="button" onclick="toggleLanguage()" title="Switch language / Dil değiştir">EN / TR</button>
+        <button id="btnNotifications" onclick="toggleNotifications()">Bildirimler: Kapalı</button>
+        <button id="btnRefresh" onclick="manualRefresh()" data-i18n="btn_refresh">Yenile</button>
+        <button onclick="openSettingsModal()" data-i18n="btn_settings">Ayarlar</button>
+        <button class="btn-primary" onclick="openNewProfileModal()" data-i18n="btn_new_profile">+ Yeni Profil</button>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <div class="status-pills">
+        <span id="pillRunning" class="pill"><span class="dot"></span><span data-i18n="status_checking">Kontrol ediliyor...</span></span>
+        <span id="pillBackup" class="pill"><span class="dot"></span><span data-i18n="status_backup_loading">İlk yedek: ...</span></span>
+        <span id="pillSummary" class="pill" style="display:none"></span>
+        <button id="btnQuickBackup" class="btn-sm" style="display:none" onclick="runBackup()" data-i18n="btn_quick_backup">İlk Yedeği Al</button>
+      </div>
+      <div class="status-right">
+        <div id="viewToggle" class="view-toggle" data-mode="cards" role="group" aria-label="Görünüm modu" data-i18n-aria="aria_view_mode">
+          <span id="viewToggleThumb" class="view-toggle-thumb" aria-hidden="true"></span>
+          <button id="btnViewCard" type="button" onclick="setViewMode('cards', event)">
+            <svg class="vt-icon vt-icon-cards" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect class="vt-c1" x="2" y="2" width="12" height="5" rx="1.5"/>
+              <rect class="vt-c2" x="2" y="9" width="12" height="5" rx="1.5"/>
+            </svg>
+            <span data-i18n="view_cards">Kart</span>
+          </button>
+          <button id="btnViewCompact" type="button" onclick="setViewMode('compact', event)">
+            <svg class="vt-icon vt-icon-compact" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <line class="vt-l1" x1="2.5" y1="4" x2="13.5" y2="4"/>
+              <line class="vt-l2" x1="2.5" y1="8" x2="13.5" y2="8"/>
+              <line class="vt-l3" x1="2.5" y1="12" x2="13.5" y2="12"/>
+            </svg>
+            <span data-i18n="view_compact">Kompakt</span>
+          </button>
+        </div>
+        <div class="refresh-stamp"><span data-i18n="last_refresh_label">Son yenileme:</span> <strong id="lastRefreshed">-</strong></div>
+      </div>
+    </div>
+
+    <div id="procBanner" class="banner"></div>
+    <div id="recommendBar" class="recommend-bar"></div>
+
+    <div id="profilesList" class="profiles-grid"></div>
+
+    <footer>
+      <span data-i18n="footer_no_polling">Otomatik polling veya dış bağlantı yoktur.</span>
+      <span data-i18n="footer_local_only">Veriler yalnızca 127.0.0.1 ve yerel diskinizde tutulur.</span>
+    </footer>
+  </div>
+
+  <!-- Yeni Profil Modal -->
+  <div id="modalNew" class="modal-backdrop">
+    <div class="modal">
+      <h2 data-i18n="modal_new_title">Yeni İzole Profil Ekle</h2>
+      <div class="field">
+        <label data-i18n="label_profile_name_req">Profil Adı *</label>
+        <input id="newName" type="text" placeholder="ör. İş Hesabı, Kişisel 2" data-i18n-placeholder="ph_profile_name" />
+      </div>
+      <div class="field">
+        <label data-i18n="label_email_opt">E-posta / Etiket (isteğe bağlı)</label>
+        <input id="newEmail" type="email" placeholder="example@gmail.com" data-i18n-placeholder="ph_email" />
+      </div>
+      <div class="field">
+        <label data-i18n="label_note_opt">Not (isteğe bağlı)</label>
+        <input id="newNote" type="text" placeholder="ör. Pro plan" data-i18n-placeholder="ph_note" />
+      </div>
+      <div class="modal-footer">
+        <button onclick="closeModal('modalNew')" data-i18n="btn_cancel">İptal</button>
+        <button class="btn-primary" onclick="submitNewProfile()" data-i18n="btn_create">Oluştur</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profil Düzenle Modal -->
+  <div id="modalEdit" class="modal-backdrop">
+    <div class="modal">
+      <h2 data-i18n="modal_edit_title">Profili &amp; Kotayı Düzenle</h2>
+      <input id="editId" type="hidden" />
+      <div class="field">
+        <label data-i18n="label_profile_name_req">Profil Adı *</label>
+        <input id="editName" type="text" />
+      </div>
+      <div class="field">
+        <label data-i18n="label_email">E-posta / Etiket</label>
+        <input id="editEmail" type="text" />
+      </div>
+      <div class="field">
+        <label data-i18n="label_note">Not</label>
+        <input id="editNote" type="text" />
+      </div>
+      <div class="field">
+        <label data-i18n="label_remaining_quota">Kalan Kota (%) — boş bırakılırsa bilinmiyor</label>
+        <input id="editQuota" type="number" min="0" max="100" placeholder="0 - 100" />
+      </div>
+      <div class="field">
+        <label data-i18n="label_manual_reset">Manuel Yenilenme Tarih/Saati (5 saatlik / genel)</label>
+        <input id="editReset" type="datetime-local" />
+      </div>
+      <div class="field">
+        <label data-i18n="label_weekly_gemini">Gemini Haftalık Limit (% ve Yenilenme)</label>
+        <div class="edit-weekly-grid">
+          <input id="editWeeklyGeminiPct" type="number" min="0" max="100" step="0.1" placeholder="%" />
+          <input id="editWeeklyGeminiReset" type="datetime-local" />
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="label_weekly_claude">Claude &amp; GPT Haftalık Limit (% ve Yenilenme)</label>
+        <div class="edit-weekly-grid">
+          <input id="editWeeklyClaudePct" type="number" min="0" max="100" step="0.1" placeholder="%" />
+          <input id="editWeeklyClaudeReset" type="datetime-local" />
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="label_weekly_reset_opt">Haftalık Limit Yenilenme Tarih/Saati (isteğe bağlı bildirim için)</label>
+        <input id="editWeeklyReset" type="datetime-local" />
+      </div>
+      <div class="modal-footer">
+        <button onclick="closeModal('modalEdit')" data-i18n="btn_cancel">İptal</button>
+        <button class="btn-primary" onclick="submitEditProfile()" data-i18n="btn_save">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profil Sil Modal -->
+  <div id="modalDelete" class="modal-backdrop">
+    <div class="modal">
+      <h2 data-i18n="modal_delete_title">Profili Sil</h2>
+      <input id="delId" type="hidden" />
+      <p id="delText" class="small muted"></p>
+      <label class="checkbox-row">
+        <input id="delFiles" type="checkbox" />
+        <span data-i18n="label_delete_files">Diskteki eski profil klasörünü ve kayıtlı oturum kasasını da kalıcı olarak sil</span>
+      </label>
+      <div class="modal-footer">
+        <button onclick="closeModal('modalDelete')" data-i18n="btn_cancel">İptal</button>
+        <button class="btn-danger" onclick="submitDeleteProfile()" data-i18n="btn_delete">Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ayarlar Modal -->
+  <div id="modalSettings" class="modal-backdrop">
+    <div class="modal">
+      <h2 data-i18n="modal_settings_title">Panel Ayarları</h2>
+      <div class="field">
+        <label data-i18n="label_exe_path">Antigravity Desktop Yolu (Antigravity.exe)</label>
+        <input id="setExe" type="text" />
+      </div>
+      <div class="field">
+        <label data-i18n="label_ext_dir">Ortak Eklenti Klasörü (--extensions-dir)</label>
+        <input id="setExt" type="text" />
+      </div>
+      <div class="field">
+        <label data-i18n="label_profiles_root">Profil Depo Klasörü (Hızlı swap için C: diskinde olmalı)</label>
+        <input id="setRoot" type="text" />
+      </div>
+      <div class="field">
+        <label class="checkbox-row" style="margin-top:0;">
+          <input id="setAutostart" type="checkbox" />
+          <span data-i18n="label_autostart">PC açıldığında paneli sistem tepsisinde otomatik başlat</span>
+        </label>
+        <p class="small muted" style="margin:6px 0 0;" data-i18n-html="hint_tray_exit">
+          Panel arka planda sistem tepsisinde çalışır; kapatmak için tepsi simgesine sağ tıklayıp <strong>Çıkış</strong>'ı seçin.
+        </p>
+      </div>
+      <div class="field">
+        <button onclick="runBackup()" data-i18n="btn_run_backup">Güvenli İlk Yedek Al / Yeniden Doğrula</button>
+      </div>
+      <div class="modal-footer">
+        <button onclick="closeModal('modalSettings')" data-i18n="btn_close">Kapat</button>
+        <button class="btn-primary" onclick="submitSettings()" data-i18n="btn_save">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Geçiş Onay / İlerleme Modal -->
+  <div id="modalSwitch" class="modal-backdrop">
+    <div class="modal">
+      <h2 id="switchTitle" data-i18n="modal_switch_title">Profil Değiştir</h2>
+      <p id="switchConfirmText" class="small muted" style="margin:0;"></p>
+      <div id="switchSteps" class="switch-steps" style="display:none">
+        <div class="switch-step" data-step="snapshot"><span class="step-icon">○</span><span class="step-text">Snapshot alınacak</span></div>
+        <div class="switch-step" data-step="close"><span class="step-icon">○</span><span class="step-text">Antigravity güvenli kapatılacak</span></div>
+        <div class="switch-step" data-step="swap"><span class="step-icon">○</span><span class="step-text">Hesap oturumu değiştirilecek</span></div>
+        <div class="switch-step" data-step="launch"><span class="step-icon">○</span><span class="step-text">Antigravity açılacak</span></div>
+      </div>
+      <div id="switchProgress" class="switch-progress" style="display:none">
+        <div class="switch-progress-head">
+          <span id="switchProgressLabel" class="switch-progress-label" data-i18n="progress_preparing">Hazırlanıyor...</span>
+          <span id="switchProgressPct" class="switch-progress-pct"></span>
+        </div>
+        <div id="switchProgressTrack" class="switch-progress-track" role="progressbar" aria-label="İşlem ilerlemesi" data-i18n-aria="aria_progress" aria-valuemin="0" aria-valuemax="100">
+          <div id="switchProgressFill" class="switch-progress-fill"></div>
+        </div>
+        <div id="switchProgressStats" class="switch-progress-stats"></div>
+        <div id="switchProgressHint" class="switch-progress-hint" data-i18n="progress_hint">İşlem sürerken Antigravity'yi açmayın ve sayfayı yenilemeyin.</div>
+      </div>
+      <div id="switchWarning" class="switch-warning"></div>
+      <div id="switchError" class="switch-error"></div>
+      <div id="switchSummary" class="switch-summary"></div>
+      <div class="modal-footer">
+        <button id="btnSwitchCancel" onclick="cancelSwitchModal()" data-i18n="btn_cancel_alt">Vazgeç</button>
+        <button id="btnSwitchConfirm" class="btn-primary" onclick="confirmSwitch()" data-i18n="btn_continue">Devam Et</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notifToasts" class="notif-toasts" aria-live="polite"></div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const LANG_PREF_KEY = "ag_panel_lang";
+
+    const I18N = {
+      en: {
+        page_title: "Antigravity Account & Quota Panel",
+        app_title: "Antigravity Account & Quota Panel",
+        app_subtitle: "Local control panel (127.0.0.1) — Account session switching & live quota tracking",
+        btn_lang_title: "Switch language (EN / TR)",
+        btn_notifications_on: "Notifications: On",
+        btn_notifications_off: "Notifications: Off",
+        btn_notifications_title_on: "Quota reset notifications enabled",
+        btn_notifications_title_off: "Quota reset notifications disabled",
+        btn_refresh: "Refresh",
+        btn_refreshing: "Refreshing...",
+        btn_settings: "Settings",
+        btn_new_profile: "+ New Profile",
+        status_checking: "Checking...",
+        status_backup_loading: "Initial backup: ...",
+        btn_quick_backup: "Create Initial Backup",
+        aria_view_mode: "View mode",
+        view_cards: "Cards",
+        view_compact: "Compact",
+        last_refresh_label: "Last refresh:",
+        footer_no_polling: "No automatic polling or external connections.",
+        footer_local_only: "All data stays on 127.0.0.1 and your local disk.",
+        modal_new_title: "Add New Isolated Profile",
+        label_profile_name_req: "Profile Name *",
+        ph_profile_name: "e.g. Work Account, Personal 2",
+        label_email_opt: "Email / Label (optional)",
+        ph_email: "example@gmail.com",
+        label_note_opt: "Note (optional)",
+        ph_note: "e.g. Pro plan",
+        btn_cancel: "Cancel",
+        btn_create: "Create",
+        modal_edit_title: "Edit Profile & Quota",
+        label_email: "Email / Label",
+        label_note: "Note",
+        label_remaining_quota: "Remaining Quota (%) — leave blank if unknown",
+        label_manual_reset: "Manual Reset Date/Time (5-hour / general)",
+        label_weekly_gemini: "Gemini Weekly Limit (% & Reset)",
+        label_weekly_claude: "Claude & GPT Weekly Limit (% & Reset)",
+        label_weekly_reset_opt: "Weekly Limit Reset Date/Time (optional notification)",
+        btn_save: "Save",
+        modal_delete_title: "Delete Profile",
+        label_delete_files: "Also permanently delete the legacy profile folder and saved session vault on disk",
+        btn_delete: "Delete",
+        modal_settings_title: "Panel Settings",
+        label_exe_path: "Antigravity Desktop Path (Antigravity.exe)",
+        label_ext_dir: "Shared Extensions Folder (--extensions-dir)",
+        label_profiles_root: "Profiles Storage Folder (recommended on C: for fast swaps)",
+        label_autostart: "Start panel automatically in the system tray on Windows startup",
+        hint_tray_exit: "The panel runs quietly in the system tray; right-click the tray icon and choose <strong>Exit</strong> to quit.",
+        btn_run_backup: "Create / Re-verify Safe Initial Backup",
+        btn_close: "Close",
+        modal_switch_title: "Switch Profile",
+        progress_preparing: "Preparing...",
+        aria_progress: "Operation progress",
+        progress_hint: "Do not open Antigravity or refresh this page while the operation is in progress.",
+        btn_cancel_alt: "Cancel",
+        btn_continue: "Continue",
+        aria_close_notif: "Dismiss notification",
+        toast_post_switch_quota: "Live quota for the new account loaded automatically ({time}).",
+        toast_notif_off: "Notifications disabled.",
+        toast_notif_unsupported: "This browser does not support desktop notifications.",
+        toast_notif_on: "Notifications enabled.",
+        toast_notif_denied: "Notification permission denied. You can allow it in your browser site settings.",
+        cd_not_set: "Not set",
+        cd_invalid: "Invalid date",
+        cd_ready: "Refreshed / Ready",
+        cd_remaining: "{parts} left",
+        cd_d: "d",
+        cd_h: "h",
+        cd_m: "m",
+        cd_s: "s",
+        refreshed_short: "Refreshed",
+        weekly_usage_label: "Weekly usage",
+        pool_default: "Pool",
+        general_target: "general",
+        notif_weekly_label: "{target} weekly usage may have reset",
+        notif_5h_label: "{target} 5-hour limit refreshed (ready if weekly limit allows)",
+        notif_title: "Antigravity Quota Ready — {name}",
+        rec_badge: "Recommended",
+        rec_next_best: "Best account ready next:",
+        rec_best_gemini: "Best ready for Gemini:",
+        rec_best_claude: "Best ready for Claude:",
+        btn_snapshot_switch: "Snapshot & Switch",
+        btn_switch_open: "Switch & Open",
+        btn_switch_short: "Switch",
+        btn_open: "Open",
+        btn_edit: "Edit",
+        btn_snapshot_close_switch: "Snapshot, Close & Switch",
+        status_running: "Antigravity Running ({count} proc)",
+        status_stopped: "Antigravity Stopped (Ready to switch)",
+        banner_running_html: "<strong>Antigravity is running:</strong> Active processes detected (<code>{names}</code>). Switching profiles with <strong>Snapshot, Close &amp; Switch</strong> automatically saves your live quota, closes Antigravity gracefully, and launches the target profile.",
+        backup_verified: "Initial Backup Verified ({count} files)",
+        backup_missing: "Initial Backup: Not taken (optional)",
+        empty_profiles: "No profiles yet. Click \"+ New Profile\" to add one.",
+        summary_accounts: "{total} accounts · {ready} ready",
+        unknown: "Unknown",
+        badge_active: "ACTIVE",
+        session_saved: "Session saved",
+        session_none: "Not signed in",
+        session_open: "Signed in",
+        session_waiting: "Waiting for sign-in",
+        col_account: "Account",
+        col_reset: "Reset",
+        col_actions: "Actions",
+        title_open_active: "Launch active profile",
+        title_switch_running: "Take live quota snapshot, close Antigravity gracefully, and switch to this profile",
+        title_switch_stopped: "Switch to this profile and launch Antigravity",
+        title_cannot_delete_active: "Cannot delete active profile",
+        title_delete_profile: "Delete profile",
+        badge_refreshed_est: "Refreshed (est.)",
+        badge_live: "Live",
+        badge_last_snapshot: "Last snapshot",
+        status_waiting_signin: "Waiting for Antigravity sign-in — sign in and click Refresh",
+        status_no_snapshot: "No live quota snapshot — click Refresh to read",
+        status_no_saved_login: "No saved account — use Switch & Open to sign in",
+        status_inactive_snapshot: "Inactive profile — showing last live snapshot",
+        limit_no_local_data: "Not returned by local service",
+        limit_no_data: "No data",
+        btn_set: "Set",
+        limit_weekly_may_reset: "May have reset",
+        limit_5h_refreshed: "5h refreshed",
+        limit_manual_entry: "Manual entry",
+        limit_ready: "Ready",
+        group_gemini: "Gemini Models",
+        group_claude: "Claude & GPT Models",
+        label_weekly_limit: "Weekly limit",
+        label_5h_limit: "5-hour limit",
+        last_live_read: "Last live read: {time}",
+        est_weekly_expired: "Weekly window elapsed — may have reset",
+        est_5h_expired: "5h window elapsed — weekly limit may still apply",
+        closed_showing_snapshot: "Antigravity closed — showing last snapshot",
+        model_breakdown: "Model breakdown ({count})",
+        meta_account: "Account:",
+        meta_note: "Note:",
+        meta_last_log: "Last log:",
+        quick_override: "Manual override:",
+        quick_quota: "Quick quota:",
+        quota_reset_heading: "Quota Reset",
+        tag_weekly: "Weekly",
+        tag_5h: "5-hour",
+        weekly_reset_label: "Weekly reset ({time})",
+        quick_countdown: "Countdown:",
+        btn_5h: "+5h",
+        btn_24h: "+24h",
+        btn_7d_weekly: "+7d (Weekly)",
+        title_7d_weekly: "Set weekly limit reminder (+7 days)",
+        btn_clear: "Clear",
+        toast_live_updated: "Live quota updated (last read: {time}).",
+        toast_local_updated_err: "Local state updated. {err}",
+        toast_local_updated_closed: "Local state updated. Antigravity is closed so live quota was not read; manual values remain active.",
+        toast_local_updated_ro: "Local state refreshed (read-only).",
+        step_snapshot_pending: "Take quota snapshot",
+        step_snapshot_active: "Taking quota snapshot...",
+        step_snapshot_done: "Quota snapshot saved",
+        step_close_pending: "Close Antigravity gracefully",
+        step_close_active: "Closing Antigravity gracefully...",
+        step_close_done: "Antigravity closed gracefully",
+        step_close_skipped: "Antigravity was closed (skipped)",
+        step_swap_pending: "Switch account session",
+        step_swap_active: "Switching account session...",
+        step_swap_done: "Account session switched (work data untouched)",
+        step_launch_pending: "Launch Antigravity",
+        step_launch_active: "Launching...",
+        step_launch_done: "Antigravity launched",
+        files_count: "{done} / {total} files",
+        prog_backup_scan_label: "Preparing safe initial backup (scanning files)…",
+        prog_backup_scan_stats: "Calculating files and sizes to back up…",
+        prog_backup_copy_label: "Copying safe initial backup…",
+        prog_backup_verify_label: "Verifying backup…",
+        prog_backup_finalize_label: "Finalizing backup…",
+        prog_verifying: "Verifying",
+        prog_finishing: "Finishing",
+        prog_swap_label: "Switching account session (work data is not moved)…",
+        prog_snapshot_label: "Taking snapshot…",
+        prog_close_label: "Closing Antigravity gracefully… (up to 15s)",
+        prog_swap_short_label: "Switching account session…",
+        prog_launch_label: "Launching Antigravity…",
+        warning_prefix: "Warning: {msg}",
+        switch_title_confirm: "Switch Account",
+        switch_no_login_note: " This profile has no saved session; Antigravity will open at the sign-in screen so you can sign in with another Google account.",
+        switch_confirm_running: "Your active account's latest quota will be saved, Antigravity will close gracefully, and you will switch to '{name}'.",
+        switch_confirm_stopped: "You will switch to '{name}' and Antigravity will launch.",
+        switch_confirm_tail: "Your work files stay untouched in place.{note} Continue?",
+        switch_title_progress: "Switching Account",
+        btn_please_wait: "Please wait...",
+        err_switch_failed_default: "Could not switch profile.",
+        prog_error_label: "Operation failed",
+        prog_error_pct: "Error",
+        switch_title_done: "Account Switched",
+        switch_summary_prefix: "'{name}' is now active. ",
+        switch_summary_fallback: "Profile switched.",
+        switch_summary_launched: "Antigravity launched.",
+        prog_done_label: "Completed",
+        toast_switch_warning: "Account switched. Warning: {msg}",
+        toast_switch_signin: "Switch complete. Sign in with your other Google account in Antigravity.",
+        toast_switch_done: "Account switched and Antigravity launched.",
+        err_switch_stream_incomplete: "Switch response did not complete.",
+        switch_title_failed: "Switch Failed",
+        toast_launched: "Antigravity launched.",
+        toast_reset_hours: "Reset timer set to +{hours}h.",
+        toast_weekly_days: "Weekly reset reminder set to +{days} days.",
+        toast_name_required: "Profile name is required.",
+        toast_profile_created: "Profile '{name}' created.",
+        toast_profile_updated: "Profile updated.",
+        delete_confirm_text: "Are you sure you want to remove '{name}' from the list?",
+        toast_profile_deleted: "Profile deleted.",
+        toast_settings_saved: "Settings saved.",
+        backup_title_progress: "Creating Initial Backup",
+        backup_preparing: "Preparing safe backup…",
+        backup_stats_done: "{files} files · {bytes} verified",
+        backup_title_done: "Initial Backup Verified",
+        backup_summary_done: "Safe initial backup created and verified ({files} files, {bytes}).",
+        toast_backup_done: "Initial backup verified ({files} files).",
+        err_backup_incomplete: "Backup did not complete.",
+        err_backup_stream: "Backup response did not complete.",
+        err_backup_failed: "Initial backup failed.",
+        backup_title_failed: "Backup Failed"
+      },
+      tr: {
+        page_title: "Antigravity Hesap & Kota Paneli",
+        app_title: "Antigravity Hesap & Kota Paneli",
+        app_subtitle: "Yerel kontrol paneli (127.0.0.1) — Hesap oturumu geçişi ve canlı kota takibi",
+        btn_lang_title: "Dil değiştir (EN / TR)",
+        btn_notifications_on: "Bildirimler: Açık",
+        btn_notifications_off: "Bildirimler: Kapalı",
+        btn_notifications_title_on: "Kota yenilenme bildirimleri açık",
+        btn_notifications_title_off: "Kota yenilenme bildirimleri kapalı",
+        btn_refresh: "Yenile",
+        btn_refreshing: "Yenileniyor...",
+        btn_settings: "Ayarlar",
+        btn_new_profile: "+ Yeni Profil",
+        status_checking: "Kontrol ediliyor...",
+        status_backup_loading: "İlk yedek: ...",
+        btn_quick_backup: "İlk Yedeği Al",
+        aria_view_mode: "Görünüm modu",
+        view_cards: "Kart",
+        view_compact: "Kompakt",
+        last_refresh_label: "Son yenileme:",
+        footer_no_polling: "Otomatik polling veya dış bağlantı yoktur.",
+        footer_local_only: "Veriler yalnızca 127.0.0.1 ve yerel diskinizde tutulur.",
+        modal_new_title: "Yeni İzole Profil Ekle",
+        label_profile_name_req: "Profil Adı *",
+        ph_profile_name: "ör. İş Hesabı, Kişisel 2",
+        label_email_opt: "E-posta / Etiket (isteğe bağlı)",
+        ph_email: "ornek@gmail.com",
+        label_note_opt: "Not (isteğe bağlı)",
+        ph_note: "ör. Pro plan",
+        btn_cancel: "İptal",
+        btn_create: "Oluştur",
+        modal_edit_title: "Profili & Kotayı Düzenle",
+        label_email: "E-posta / Etiket",
+        label_note: "Not",
+        label_remaining_quota: "Kalan Kota (%) — boş bırakılırsa bilinmiyor",
+        label_manual_reset: "Manuel Yenilenme Tarih/Saati (5 saatlik / genel)",
+        label_weekly_gemini: "Gemini Haftalık Limit (% ve Yenilenme)",
+        label_weekly_claude: "Claude & GPT Haftalık Limit (% ve Yenilenme)",
+        label_weekly_reset_opt: "Haftalık Limit Yenilenme Tarih/Saati (isteğe bağlı bildirim için)",
+        btn_save: "Kaydet",
+        modal_delete_title: "Profili Sil",
+        label_delete_files: "Diskteki eski profil klasörünü ve kayıtlı oturum kasasını da kalıcı olarak sil",
+        btn_delete: "Sil",
+        modal_settings_title: "Panel Ayarları",
+        label_exe_path: "Antigravity Desktop Yolu (Antigravity.exe)",
+        label_ext_dir: "Ortak Eklenti Klasörü (--extensions-dir)",
+        label_profiles_root: "Profil Depo Klasörü (Hızlı swap için C: diskinde olmalı)",
+        label_autostart: "PC açıldığında paneli sistem tepsisinde otomatik başlat",
+        hint_tray_exit: "Panel arka planda sistem tepsisinde çalışır; kapatmak için tepsi simgesine sağ tıklayıp <strong>Çıkış</strong>'ı seçin.",
+        btn_run_backup: "Güvenli İlk Yedek Al / Yeniden Doğrula",
+        btn_close: "Kapat",
+        modal_switch_title: "Profil Değiştir",
+        progress_preparing: "Hazırlanıyor...",
+        aria_progress: "İşlem ilerlemesi",
+        progress_hint: "İşlem sürerken Antigravity'yi açmayın ve sayfayı yenilemeyin.",
+        btn_cancel_alt: "Vazgeç",
+        btn_continue: "Devam Et",
+        aria_close_notif: "Bildirimi kapat",
+        toast_post_switch_quota: "Yeni hesabın canlı kotası otomatik okundu ({time}).",
+        toast_notif_off: "Bildirimler kapatıldı.",
+        toast_notif_unsupported: "Bu tarayıcı masaüstü bildirimlerini desteklemiyor.",
+        toast_notif_on: "Bildirimler açıldı.",
+        toast_notif_denied: "Bildirim izni verilmedi. Tarayıcı site ayarlarından izin verebilirsiniz.",
+        cd_not_set: "Ayarlanmadı",
+        cd_invalid: "Geçersiz tarih",
+        cd_ready: "Yenilendi / Hazır",
+        cd_remaining: "{parts} kaldı",
+        cd_d: "g",
+        cd_h: "s",
+        cd_m: "dk",
+        cd_s: "sn",
+        refreshed_short: "Yenilendi",
+        weekly_usage_label: "Haftalık kullanım",
+        pool_default: "Havuz",
+        general_target: "genel",
+        notif_weekly_label: "{target} haftalık kullanımı sıfırlanmış olabilir",
+        notif_5h_label: "{target} 5 saatlik limiti yenilendi (haftalık limit uygunsa hazır)",
+        notif_title: "Antigravity Kota Hazır — {name}",
+        rec_badge: "Önerilen",
+        rec_next_best: "Sıradaki en hazır hesap:",
+        rec_best_gemini: "Gemini için en hazır:",
+        rec_best_claude: "Claude için en hazır:",
+        btn_snapshot_switch: "Snapshot Al & Geç",
+        btn_switch_open: "Geç & Aç",
+        btn_switch_short: "Geç",
+        btn_open: "Aç",
+        btn_edit: "Düzenle",
+        btn_snapshot_close_switch: "Snapshot Al, Kapat & Geç",
+        status_running: "Antigravity Açık ({count} süreç)",
+        status_stopped: "Antigravity Kapalı (Geçişe hazır)",
+        banner_running_html: "<strong>Antigravity açık:</strong> Çalışan süreçler tespit edildi (<code>{names}</code>). Başka bir profile geçerken <strong>Snapshot Al, Kapat &amp; Geç</strong> ile aktif kotanız otomatik kaydedilir, Antigravity nazikçe kapatılır ve hedef profil açılır.",
+        backup_verified: "İlk Yedek Doğrulandı ({count} dosya)",
+        backup_missing: "İlk Yedek: Alınmadı (isteğe bağlı)",
+        empty_profiles: "Henüz profil yok. \"+ Yeni Profil\" ile ekleyebilirsiniz.",
+        summary_accounts: "{total} hesap · {ready} hazır",
+        unknown: "Bilinmiyor",
+        badge_active: "AKTİF",
+        session_saved: "Oturum kayıtlı",
+        session_none: "Giriş yapılmamış",
+        session_open: "Oturum açık",
+        session_waiting: "Giriş bekleniyor",
+        col_account: "Hesap",
+        col_reset: "Yenilenme",
+        col_actions: "İşlem",
+        title_open_active: "Aktif profili başlat",
+        title_switch_running: "Aktif kotayı snapshot al, Antigravity'yi güvenli kapat ve bu profile geç",
+        title_switch_stopped: "Bu profile geç ve Antigravity'yi başlat",
+        title_cannot_delete_active: "Aktif profil silinemez",
+        title_delete_profile: "Profili sil",
+        badge_refreshed_est: "Yenilendi (tahmini)",
+        badge_live: "Canlı",
+        badge_last_snapshot: "Son snapshot",
+        status_waiting_signin: "Antigravity oturumu bekleniyor — giriş yapıp Yenile'ye basın",
+        status_no_snapshot: "Canlı kota snapshot'ı yok — Yenile ile okuyun",
+        status_no_saved_login: "Kayıtlı hesap yok — Geç & Aç ile diğer hesapla giriş yapın",
+        status_inactive_snapshot: "Pasif profil — son canlı snapshot kullanılır",
+        limit_no_local_data: "Yerel servisten gelmedi",
+        limit_no_data: "Veri yok",
+        btn_set: "Ayarla",
+        limit_weekly_may_reset: "Sıfırlanmış olabilir",
+        limit_5h_refreshed: "5s yenilendi",
+        limit_manual_entry: "Manuel kayıt",
+        limit_ready: "Hazır",
+        group_gemini: "Gemini Modelleri",
+        group_claude: "Claude & GPT Modelleri",
+        label_weekly_limit: "Haftalık limit",
+        label_5h_limit: "5 saatlik limit",
+        last_live_read: "Son canlı okuma: {time}",
+        est_weekly_expired: "Haftalık süre doldu — sıfırlanmış olabilir",
+        est_5h_expired: "5s süre doldu — haftalık limit ayrıca geçerli olabilir",
+        closed_showing_snapshot: "Antigravity kapalı — son snapshot gösteriliyor",
+        model_breakdown: "Model kırılımı ({count})",
+        meta_account: "Hesap:",
+        meta_note: "Not:",
+        meta_last_log: "Son log:",
+        quick_override: "Manuel geçersiz kıl:",
+        quick_quota: "Hızlı kota:",
+        quota_reset_heading: "Kota Yenilenme",
+        tag_weekly: "Haftalık",
+        tag_5h: "5 saatlik",
+        weekly_reset_label: "Haftalık yenilenme ({time})",
+        quick_countdown: "Geri sayım:",
+        btn_5h: "+5 sa",
+        btn_24h: "+24 sa",
+        btn_7d_weekly: "+7 gün (Haftalık)",
+        title_7d_weekly: "Haftalık limit hatırlatıcısı kur (+7 gün)",
+        btn_clear: "Temizle",
+        toast_live_updated: "Canlı kota güncellendi (son okuma: {time}).",
+        toast_local_updated_err: "Yerel durum güncellendi. {err}",
+        toast_local_updated_closed: "Yerel durum güncellendi. Antigravity kapalı olduğu için canlı kota okunmadı; manuel değerler geçerli.",
+        toast_local_updated_ro: "Yerel durum salt-okunur olarak güncellendi.",
+        step_snapshot_pending: "Snapshot alınacak",
+        step_snapshot_active: "Snapshot alınıyor...",
+        step_snapshot_done: "Snapshot alındı",
+        step_close_pending: "Antigravity güvenli kapatılacak",
+        step_close_active: "Antigravity güvenli kapatılıyor...",
+        step_close_done: "Antigravity güvenli kapatıldı",
+        step_close_skipped: "Antigravity kapalıydı (kapatma atlandı)",
+        step_swap_pending: "Hesap oturumu değiştirilecek",
+        step_swap_active: "Hesap oturumu değiştiriliyor...",
+        step_swap_done: "Hesap oturumu değiştirildi (çalışmalar yerinde)",
+        step_launch_pending: "Antigravity açılacak",
+        step_launch_active: "Açılıyor...",
+        step_launch_done: "Antigravity açıldı",
+        files_count: "{done} / {total} dosya",
+        prog_backup_scan_label: "İlk güvenli yedek hazırlanıyor (dosyalar taranıyor)…",
+        prog_backup_scan_stats: "Yedeklenecek dosyalar ve boyutları hesaplanıyor…",
+        prog_backup_copy_label: "İlk güvenli yedek kopyalanıyor…",
+        prog_backup_verify_label: "Yedek doğrulanıyor…",
+        prog_backup_finalize_label: "Yedek kaydediliyor…",
+        prog_verifying: "Kontrol ediliyor",
+        prog_finishing: "Tamamlanıyor",
+        prog_swap_label: "Hesap oturumu değiştiriliyor (çalışmalar taşınmaz)…",
+        prog_snapshot_label: "Snapshot alınıyor…",
+        prog_close_label: "Antigravity güvenli kapatılıyor… (en fazla 15 sn)",
+        prog_swap_short_label: "Hesap oturumu değiştiriliyor…",
+        prog_launch_label: "Antigravity açılıyor…",
+        warning_prefix: "Uyarı: {msg}",
+        switch_title_confirm: "Hesap Değiştir",
+        switch_no_login_note: " Bu profilde kayıtlı oturum yok; Antigravity giriş ekranıyla açılır ve diğer Google hesabıyla giriş yapmanız istenir.",
+        switch_confirm_running: "Aktif hesabın son kotası kaydedilip Antigravity kapatılacak ve '{name}' profiline geçilecek.",
+        switch_confirm_stopped: "'{name}' profiline geçilecek ve Antigravity açılacak.",
+        switch_confirm_tail: "Çalışmalarınız taşınmaz, yerinde kalır.{note} Devam edilsin mi?",
+        switch_title_progress: "Hesap Değiştiriliyor",
+        btn_please_wait: "Lütfen bekleyin...",
+        err_switch_failed_default: "Profil değiştirilemedi.",
+        prog_error_label: "İşlem tamamlanamadı",
+        prog_error_pct: "Hata",
+        switch_title_done: "Hesap Değiştirildi",
+        switch_summary_prefix: "'{name}' profili aktif. ",
+        switch_summary_fallback: "Profil değiştirildi.",
+        switch_summary_launched: "Antigravity başlatıldı.",
+        prog_done_label: "İşlem tamamlandı",
+        toast_switch_warning: "Hesap değiştirildi. Uyarı: {msg}",
+        toast_switch_signin: "Geçiş tamam. Antigravity'de diğer Google hesabıyla giriş yapın.",
+        toast_switch_done: "Hesap değiştirildi ve Antigravity başlatıldı.",
+        err_switch_stream_incomplete: "Geçiş yanıtı tamamlanamadı.",
+        switch_title_failed: "Geçiş Yapılamadı",
+        toast_launched: "Antigravity başlatıldı.",
+        toast_reset_hours: "Yenilenme süresi +{hours} saat olarak ayarlandı.",
+        toast_weekly_days: "Haftalık yenilenme hatırlatıcısı +{days} gün olarak ayarlandı.",
+        toast_name_required: "Profil adı gerekli.",
+        toast_profile_created: "'{name}' profili oluşturuldu.",
+        toast_profile_updated: "Profil güncellendi.",
+        delete_confirm_text: "'{name}' profilini listeden kaldırmak istediğinize emin misiniz?",
+        toast_profile_deleted: "Profil silindi.",
+        toast_settings_saved: "Ayarlar kaydedildi.",
+        backup_title_progress: "İlk Yedek Alınıyor",
+        backup_preparing: "Güvenli yedekleme hazırlanıyor…",
+        backup_stats_done: "{files} dosya · {bytes} doğrulandı",
+        backup_title_done: "İlk Yedek Doğrulandı",
+        backup_summary_done: "Güvenli ilk yedek alındı ve doğrulandı ({files} dosya, {bytes}).",
+        toast_backup_done: "İlk yedek doğrulandı ({files} dosya).",
+        err_backup_incomplete: "Yedekleme tamamlanamadı.",
+        err_backup_stream: "Yedekleme yanıtı tamamlanamadı.",
+        err_backup_failed: "İlk yedek alınamadı.",
+        backup_title_failed: "Yedekleme Yapılamadı"
+      }
+    };
+
+    function detectInitialLang() {
+      try {
+        const saved = localStorage.getItem(LANG_PREF_KEY);
+        if (saved === "en" || saved === "tr") return saved;
+      } catch (_) {}
+      return ((navigator.language || "").toLowerCase().startsWith("tr")) ? "tr" : "en";
+    }
+
+    let currentLang = detectInitialLang();
+
+    function t(key, vars = null) {
+      const dict = I18N[currentLang] || I18N.en;
+      let str = Object.prototype.hasOwnProperty.call(dict, key)
+        ? dict[key]
+        : (Object.prototype.hasOwnProperty.call(I18N.en, key) ? I18N.en[key] : key);
+      if (vars && typeof vars === "object") {
+        for (const [k, v] of Object.entries(vars)) {
+          str = str.split(`{${k}}`).join(String(v ?? ""));
+        }
+      }
+      return str;
+    }
+
+    function getLocale() {
+      return currentLang === "tr" ? "tr-TR" : "en-US";
+    }
+
+    function fmtPercent(value, estimated = false) {
+      const n = formatPct(value);
+      const prefix = estimated ? "~" : "";
+      return currentLang === "tr" ? `${prefix}%${n}` : `${prefix}${n}%`;
+    }
+
+    function translateQuotaStatus(p) {
+      if (p.is_active && !p.signed_in_hint) return t("status_waiting_signin");
+      if (p.is_active) return t("status_no_snapshot");
+      if (!p.has_saved_login) return t("status_no_saved_login");
+      return t("status_inactive_snapshot");
+    }
+
+    function syncLangButton() {
+      const btn = document.getElementById("btnLang");
+      if (!btn) return;
+      btn.textContent = currentLang === "tr" ? "TR / EN" : "EN / TR";
+      btn.title = t("btn_lang_title");
+    }
+
+    function applyStaticTranslations() {
+      document.documentElement.lang = currentLang;
+      document.title = t("page_title");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        el.innerHTML = t(el.getAttribute("data-i18n-html"));
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+      });
+      document.querySelectorAll("[data-i18n-title]").forEach(el => {
+        el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+        el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+      });
+      syncLangButton();
+      syncNotificationsButton();
+      syncViewToggle();
+      requestAnimationFrame(syncViewToggle);
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "tr" : "en";
+      try {
+        localStorage.setItem(LANG_PREF_KEY, currentLang);
+      } catch (_) {}
+      applyStaticTranslations();
+      if (appState) render();
+    }
+
+    let appState = null;
+    let switchInProgress = false;
+    let pendingSwitch = null;
+    let switchProgressPercent = 0;
+
+    const NOTIF_PREF_KEY = "ag_panel_notifications_enabled";
+    const NOTIF_DEDUP_KEY = "ag_panel_notified_resets";
+    const VIEW_MODE_KEY = "ag_panel_view_mode";
+    const NOTIF_DEDUP_LIMIT = 500;
+    let notificationsEnabled = false;
+    let notifiedResetKeys = new Set();
+    let pendingResetGroups = new Map();
+    let viewMode = "cards";
+    let animateNextView = null;
+    let postSwitchRefreshTimer = null;
+    let postSwitchRefreshToken = 0;
+
+    function loadViewMode() {
+      try {
+        const saved = localStorage.getItem(VIEW_MODE_KEY);
+        viewMode = saved === "compact" ? "compact" : "cards";
+      } catch (_) {
+        viewMode = "cards";
+      }
+      document.body.setAttribute("data-view", viewMode);
+      syncViewToggle();
+      requestAnimationFrame(syncViewToggle);
+    }
+
+    function syncViewToggle() {
+      const wrap = document.getElementById("viewToggle");
+      const thumb = document.getElementById("viewToggleThumb");
+      const cardBtn = document.getElementById("btnViewCard");
+      const compactBtn = document.getElementById("btnViewCompact");
+      if (wrap) wrap.setAttribute("data-mode", viewMode);
+      if (cardBtn) cardBtn.classList.toggle("active", viewMode === "cards");
+      if (compactBtn) compactBtn.classList.toggle("active", viewMode === "compact");
+      const activeBtn = viewMode === "compact" ? compactBtn : cardBtn;
+      if (thumb && activeBtn && activeBtn.offsetWidth > 0) {
+        thumb.style.width = `${activeBtn.offsetWidth}px`;
+        thumb.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
+      }
+    }
+
+    function setViewMode(mode) {
+      const next = mode === "compact" ? "compact" : "cards";
+      if (next === viewMode) return;
+      viewMode = next;
+      animateNextView = next;
+      document.body.setAttribute("data-view", viewMode);
+      try {
+        localStorage.setItem(VIEW_MODE_KEY, viewMode);
+      } catch (_) {}
+      syncViewToggle();
+      render();
+      animateNextView = null;
+    }
+
+    window.addEventListener("resize", () => syncViewToggle());
+
+    function cancelPostSwitchRefresh() {
+      postSwitchRefreshToken += 1;
+      if (postSwitchRefreshTimer !== null) {
+        clearTimeout(postSwitchRefreshTimer);
+        postSwitchRefreshTimer = null;
+      }
+    }
+
+    function schedulePostSwitchQuotaRead() {
+      cancelPostSwitchRefresh();
+      const token = postSwitchRefreshToken;
+      const attempt = async (retryLeft) => {
+        if (token !== postSwitchRefreshToken || switchInProgress) return;
+        try {
+          const res = await api("/api/refresh", "POST");
+          if (token !== postSwitchRefreshToken) return;
+          appState = res;
+          render();
+          if (res.live_quota) {
+            showToast(t("toast_post_switch_quota", { time: formatTimeShort(res.live_quota.last_synced_at) }));
+            return;
+          }
+        } catch (_) {}
+        if (retryLeft > 0 && token === postSwitchRefreshToken) {
+          postSwitchRefreshTimer = setTimeout(() => attempt(retryLeft - 1), 6000);
+        }
+      };
+      // One-shot post-switch read after Antigravity boots (at most 2 attempts, never polls).
+      postSwitchRefreshTimer = setTimeout(() => attempt(1), 6000);
+    }
+
+    function showToast(msg, type = "ok") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = `toast show ${type}`;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.className = "toast"; }, 4200);
+    }
+
+    function showNotificationToast(msg) {
+      const wrap = document.getElementById("notifToasts");
+      if (!wrap) return;
+      const el = document.createElement("div");
+      el.className = "notif-toast";
+      const text = document.createElement("span");
+      text.textContent = msg;
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "notif-close";
+      close.setAttribute("aria-label", t("aria_close_notif"));
+      close.textContent = "×";
+      close.addEventListener("click", () => el.remove());
+      el.append(text, close);
+      wrap.appendChild(el);
+      setTimeout(() => { el.remove(); }, 15000);
+    }
+
+    function readNotificationPref() {
+      try {
+        return localStorage.getItem(NOTIF_PREF_KEY) === "1";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function writeNotificationPref(on) {
+      try {
+        localStorage.setItem(NOTIF_PREF_KEY, on ? "1" : "0");
+      } catch (_) {}
+    }
+
+    function loadNotifiedResetKeys() {
+      try {
+        const raw = localStorage.getItem(NOTIF_DEDUP_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        notifiedResetKeys = new Set(
+          Array.isArray(parsed) ? parsed.filter(x => typeof x === "string") : []
+        );
+      } catch (_) {
+        notifiedResetKeys = new Set();
+      }
+    }
+
+    function persistNotifiedResetKeys() {
+      try {
+        let keys = Array.from(notifiedResetKeys);
+        if (keys.length > NOTIF_DEDUP_LIMIT) {
+          keys = keys.slice(keys.length - NOTIF_DEDUP_LIMIT);
+          notifiedResetKeys = new Set(keys);
+        }
+        localStorage.setItem(NOTIF_DEDUP_KEY, JSON.stringify(keys));
+      } catch (_) {}
+    }
+
+    function syncNotificationsButton() {
+      const btn = document.getElementById("btnNotifications");
+      if (!btn) return;
+      btn.textContent = notificationsEnabled ? t("btn_notifications_on") : t("btn_notifications_off");
+      btn.classList.toggle("notif-on", notificationsEnabled);
+      btn.title = notificationsEnabled
+        ? t("btn_notifications_title_on")
+        : t("btn_notifications_title_off");
+    }
+
+    function initNotifications() {
+      loadNotifiedResetKeys();
+      let pref = readNotificationPref();
+      if (pref) {
+        if (!("Notification" in window) || Notification.permission !== "granted") {
+          pref = false;
+          writeNotificationPref(false);
+        }
+      }
+      notificationsEnabled = pref;
+      syncNotificationsButton();
+      syncResetTracking();
+    }
+
+    async function toggleNotifications() {
+      if (notificationsEnabled) {
+        notificationsEnabled = false;
+        writeNotificationPref(false);
+        syncNotificationsButton();
+        syncResetTracking();
+        showToast(t("toast_notif_off"));
+        return;
+      }
+      if (!("Notification" in window)) {
+        writeNotificationPref(false);
+        syncNotificationsButton();
+        showToast(t("toast_notif_unsupported"), "err");
+        return;
+      }
+      let permission = Notification.permission;
+      if (permission === "default") {
+        try {
+          permission = await Notification.requestPermission();
+        } catch (_) {
+          permission = "denied";
+        }
+      }
+      if (permission === "granted") {
+        notificationsEnabled = true;
+        writeNotificationPref(true);
+        syncNotificationsButton();
+        syncResetTracking();
+        showToast(t("toast_notif_on"));
+      } else {
+        notificationsEnabled = false;
+        writeNotificationPref(false);
+        syncNotificationsButton();
+        showToast(t("toast_notif_denied"), "err");
+      }
+    }
+
+    async function api(url, method = "GET", body = null) {
+      const opts = { method, headers: {} };
+      if (method !== "GET" && method !== "HEAD") {
+        opts.headers["Content-Type"] = "application/json";
+        opts.body = JSON.stringify(body ?? {});
+      }
+      const res = await fetch(url, opts);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatTimeShort(iso) {
+      if (!iso) return "-";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleString(getLocale(), {
+        day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    function toDatetimeLocalValue(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatCountdown(iso) {
+      if (!iso) return { text: t("cd_not_set"), ready: false };
+      const target = new Date(iso).getTime();
+      if (isNaN(target)) return { text: t("cd_invalid"), ready: false };
+      const diff = target - Date.now();
+      if (diff <= 0) return { text: t("cd_ready"), ready: true };
+      const sec = Math.floor(diff / 1000);
+      const days = Math.floor(sec / 86400);
+      const hrs = Math.floor((sec % 86400) / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      const parts = [];
+      if (days > 0) parts.push(`${days}${t("cd_d")}`);
+      if (hrs > 0 || days > 0) parts.push(`${hrs}${t("cd_h")}`);
+      parts.push(`${mins}${t("cd_m")}`);
+      if (days === 0) parts.push(`${s}${t("cd_s")}`);
+      return { text: t("cd_remaining", { parts: parts.join(" ") }), ready: false };
+    }
+
+    function quotaColor(pct) {
+      if (pct === null || pct === undefined) return "#475569";
+      if (pct >= 50) return "#10b981";
+      if (pct >= 20) return "#f59e0b";
+      return "#f43f5e";
+    }
+
+    function formatPct(value) {
+      if (value === null || value === undefined || value === "") return "?";
+      const n = Number(value);
+      if (!isFinite(n)) return "?";
+      return n.toLocaleString(getLocale(), { maximumFractionDigits: 1 });
+    }
+
+    function formatInt(value) {
+      const n = Number(value);
+      if (!isFinite(n)) return "0";
+      return Math.round(n).toLocaleString(getLocale());
+    }
+
+    function formatBytes(value) {
+      const n = Number(value);
+      if (!isFinite(n) || n <= 0) return "0 B";
+      const units = ["B", "KB", "MB", "GB", "TB"];
+      let v = n;
+      let idx = 0;
+      while (v >= 1024 && idx < units.length - 1) {
+        v /= 1024;
+        idx += 1;
+      }
+      const maxFrac = idx === 0 ? 0 : (v >= 100 ? 0 : (v >= 10 ? 1 : 2));
+      return `${v.toLocaleString(getLocale(), { maximumFractionDigits: maxFrac })} ${units[idx]}`;
+    }
+
+    // ---------------------------------------------------------------------
+    // Local reset notifications (purely derived from the existing countdown;
+    // no network/API calls are made by this feature).
+    // ---------------------------------------------------------------------
+
+    function classifyLimitWindow(resetIso, syncedIso) {
+      if (!resetIso) return null;
+      const resetMs = new Date(resetIso).getTime();
+      if (!isFinite(resetMs)) return null;
+      const refMs = syncedIso ? new Date(syncedIso).getTime() : Date.now();
+      const baseMs = isFinite(refMs) ? refMs : Date.now();
+      const spanHours = (resetMs - baseMs) / 3600000;
+      // > 6h window indicates a weekly quota limit; <= 6h is the 5-hour window.
+      return spanHours > 6 ? "weekly" : "5h";
+    }
+
+    function formatCountdownShort(iso) {
+      if (!iso) return "-";
+      const target = new Date(iso).getTime();
+      if (isNaN(target)) return "-";
+      const diff = target - Date.now();
+      if (diff <= 0) return t("refreshed_short");
+      const sec = Math.floor(diff / 1000);
+      const days = Math.floor(sec / 86400);
+      const hrs = Math.floor((sec % 86400) / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      if (days > 0) return `${days}${t("cd_d")} ${hrs}${t("cd_h")}`;
+      if (hrs > 0) return `${hrs}${t("cd_h")} ${mins}${t("cd_m")}`;
+      return `${Math.max(1, mins)}${t("cd_m")}`;
+    }
+
+    function resetDedupKey(profileId, scope, resetMs) {
+      return JSON.stringify([String(profileId), String(scope), new Date(resetMs).toISOString()]);
+    }
+
+    function collectResetGroups() {
+      const groups = new Map();
+      const profiles = (appState && Array.isArray(appState.profiles)) ? appState.profiles : [];
+      for (const p of profiles) {
+        const live = (p.live_quota && typeof p.live_quota === "object") ? p.live_quota : null;
+        const hasLive = !!(live && live.percent !== null && live.percent !== undefined);
+        const syncedIso = hasLive ? (live.last_synced_at || "") : "";
+        const generalIso = (hasLive && live.reset_at) ? live.reset_at : (p.manual_reset_at || "");
+        const addTarget = (iso, scope, poolName, explicitKind = null) => {
+          if (!iso) return;
+          const ms = new Date(iso).getTime();
+          if (!isFinite(ms)) return;
+          const kind = explicitKind || classifyLimitWindow(iso, syncedIso) || "5h";
+          const gid = `${p.id}::${ms}`;
+          let group = groups.get(gid);
+          if (!group) {
+            group = {
+              id: gid,
+              profileId: p.id,
+              profileName: p.name || p.id,
+              resetMs: ms,
+              scopes: [],
+              poolNames: [],
+              hasGeneral: false,
+              hasWeekly: false
+            };
+            groups.set(gid, group);
+          }
+          if (kind === "weekly") group.hasWeekly = true;
+          if (scope === "genel") {
+            group.hasGeneral = true;
+            if (!group.scopes.includes("genel")) group.scopes.push("genel");
+          } else {
+            if (!group.scopes.includes(scope)) group.scopes.push(scope);
+            if (poolName && !group.poolNames.includes(poolName)) group.poolNames.push(poolName);
+          }
+        };
+        addTarget(generalIso, "genel", null);
+        if (p.manual_weekly_reset_at) {
+          addTarget(p.manual_weekly_reset_at, "weekly", t("weekly_usage_label"), "weekly");
+        }
+        const wl = (p.weekly_limits && typeof p.weekly_limits === "object") ? p.weekly_limits : {};
+        if (wl.gemini && wl.gemini.reset_at) {
+          addTarget(wl.gemini.reset_at, "weekly:gemini", "Gemini", "weekly");
+        }
+        if (wl.claude && wl.claude.reset_at) {
+          addTarget(wl.claude.reset_at, "weekly:claude", "Claude", "weekly");
+        }
+        const pools = (hasLive && Array.isArray(live.pools)) ? live.pools : [];
+        for (const pool of pools) {
+          if (!pool || !pool.reset_at) continue;
+          const poolName = pool.name || t("pool_default");
+          addTarget(pool.reset_at, `pool:${poolName}`, poolName);
+        }
+      }
+      return groups;
+    }
+
+    function resetNotificationLabel(group) {
+      const shortPools = group.poolNames
+        .map(name => String(name).replace(/\s+(Havuzu|Pool)$/i, "").trim())
+        .filter(Boolean);
+      const targetStr = shortPools.length ? shortPools.join(" / ") : t("general_target");
+      if (group.hasWeekly) {
+        return t("notif_weekly_label", { target: targetStr });
+      }
+      return t("notif_5h_label", { target: targetStr });
+    }
+
+    function fireResetNotification(group, dedupKeys) {
+      for (const key of dedupKeys) notifiedResetKeys.add(key);
+      persistNotifiedResetKeys();
+      const label = resetNotificationLabel(group);
+      const title = t("notif_title", { name: group.profileName });
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          const notification = new Notification(title, {
+            body: `(${label})`,
+            tag: dedupKeys[0] || group.id
+          });
+          notification.onclick = () => {
+            try {
+              window.focus();
+              notification.close();
+            } catch (_) {}
+          };
+        } catch (_) {}
+      }
+      showNotificationToast(`${title} (${label})`);
+    }
+
+    function syncResetTracking(now = Date.now()) {
+      const groups = collectResetGroups();
+      const nextPending = new Map();
+      for (const [gid, group] of groups) {
+        const dedupKeys = group.scopes.map(scope =>
+          resetDedupKey(group.profileId, scope, group.resetMs)
+        );
+        const alreadyNotified = dedupKeys.some(key => notifiedResetKeys.has(key));
+        if (alreadyNotified) {
+          pendingResetGroups.delete(gid);
+          continue;
+        }
+        if (group.resetMs > now) {
+          nextPending.set(gid, group);
+        } else if (pendingResetGroups.has(gid)) {
+          // Only notify when an upcoming reset_at crosses zero while this page
+          // is open. Resets already in the past on load are silently ignored.
+          if (notificationsEnabled) fireResetNotification(group, dedupKeys);
+          pendingResetGroups.delete(gid);
+        }
+      }
+      pendingResetGroups = nextPending;
+    }
+
+    function isResetExpired(iso) {
+      if (!iso) return false;
+      const ms = new Date(iso).getTime();
+      return isFinite(ms) && Date.now() >= ms;
+    }
+
+    function effectivePoolInfo(pool, syncedIso = "") {
+      const raw = Number(pool && pool.percent);
+      const rawValid = isFinite(raw);
+      const resetAt = (pool && pool.reset_at) || "";
+      const limitKind = classifyLimitWindow(resetAt, syncedIso);
+      const expired = isResetExpired(resetAt);
+      if (expired) {
+        return {
+          percent: 100,
+          valid: true,
+          estimated: true,
+          limitKind,
+          rawPercent: rawValid ? raw : null,
+          resetAt
+        };
+      }
+      return {
+        percent: rawValid ? raw : null,
+        valid: rawValid,
+        estimated: false,
+        limitKind,
+        rawPercent: rawValid ? raw : null,
+        resetAt
+      };
+    }
+
+    function getProfileQuotaSummary(p) {
+      const live = (p.live_quota && typeof p.live_quota === "object") ? p.live_quota : null;
+      const hasLive = !!(live && live.percent !== null && live.percent !== undefined);
+      const syncedIso = hasLive ? (live.last_synced_at || "") : "";
+      const livePools = (live && Array.isArray(live.pools)) ? live.pools : [];
+      const resetIso = (hasLive && live.reset_at) ? live.reset_at : (p.manual_reset_at || "");
+      const mainLimitKind = classifyLimitWindow(resetIso, syncedIso);
+
+      let geminiPool = null;
+      let claudePool = null;
+      let detectedWeeklyReset = "";
+      const effPools = livePools.map(pool => {
+        const eff = effectivePoolInfo(pool, syncedIso);
+        const nameLow = String(pool.name || "").toLowerCase();
+        if (nameLow.includes("gemini")) geminiPool = { ...pool, eff };
+        if (nameLow.includes("claude")) claudePool = { ...pool, eff };
+        if (eff.limitKind === "weekly" && eff.resetAt && !detectedWeeklyReset) {
+          detectedWeeklyReset = eff.resetAt;
+        }
+        return { pool, eff };
+      });
+      const liveWeekly = (live && live.weekly_limits && typeof live.weekly_limits === "object")
+        ? live.weekly_limits
+        : {};
+      const liveWeeklyReset = (liveWeekly.gemini && liveWeekly.gemini.reset_at)
+        || (liveWeekly.claude && liveWeekly.claude.reset_at)
+        || "";
+      const weeklyResetIso = p.manual_weekly_reset_at || liveWeeklyReset || detectedWeeklyReset || "";
+
+      let effPercent = null;
+      let estimated = false;
+      if (hasLive) {
+        if (effPools.length > 0) {
+          const validEffs = effPools.filter(x => x.eff.valid);
+          if (validEffs.length > 0) {
+            const minPool = validEffs.reduce((a, b) => (a.eff.percent <= b.eff.percent ? a : b));
+            effPercent = minPool.eff.percent;
+            estimated = validEffs.every(x => x.eff.estimated);
+          }
+        }
+        if (effPercent === null) {
+          if (isResetExpired(live.reset_at)) {
+            effPercent = 100;
+            estimated = true;
+          } else {
+            const n = Number(live.percent);
+            effPercent = isFinite(n) ? n : null;
+          }
+        }
+      } else if (isResetExpired(p.manual_reset_at)) {
+        effPercent = 100;
+        estimated = true;
+      } else if (p.manual_quota_percent !== null && p.manual_quota_percent !== undefined) {
+        const n = Number(p.manual_quota_percent);
+        effPercent = isFinite(n) ? n : null;
+      }
+
+      const geminiPct = geminiPool ? geminiPool.eff.percent : effPercent;
+      const geminiEst = geminiPool ? geminiPool.eff.estimated : estimated;
+      const claudePct = claudePool ? claudePool.eff.percent : effPercent;
+      const claudeEst = claudePool ? claudePool.eff.estimated : estimated;
+
+      return {
+        live,
+        hasLive,
+        syncedIso,
+        livePools,
+        effPools,
+        resetIso,
+        mainLimitKind,
+        weeklyResetIso,
+        percent: effPercent,
+        valid: effPercent !== null && isFinite(effPercent),
+        estimated,
+        gemini: { percent: geminiPct, valid: geminiPct !== null && isFinite(geminiPct), estimated: geminiEst },
+        claude: { percent: claudePct, valid: claudePct !== null && isFinite(claudePct), estimated: claudeEst }
+      };
+    }
+
+    function computeRecommendations(profiles) {
+      const candidates = (profiles || [])
+        .filter(p => !p.is_active && p.has_saved_login)
+        .map(p => ({ p, q: getProfileQuotaSummary(p) }));
+      if (!candidates.length) return null;
+
+      const pickBest = (key) => {
+        const sorted = [...candidates].sort((a, b) => {
+          const av = a.q[key].valid ? a.q[key].percent : -1;
+          const bv = b.q[key].valid ? b.q[key].percent : -1;
+          if (bv !== av) return bv - av;
+          const ag = a.q.valid ? a.q.percent : -1;
+          const bg = b.q.valid ? b.q.percent : -1;
+          return bg - ag;
+        });
+        const top = sorted[0];
+        if (!top || (!top.q[key].valid && !top.q.valid)) return null;
+        return top;
+      };
+
+      const bestGemini = pickBest("gemini");
+      const bestClaude = pickBest("claude");
+      if (!bestGemini && !bestClaude) return null;
+      return { gemini: bestGemini, claude: bestClaude };
+    }
+
+    function renderRecommendationBar(profiles, anyRunning) {
+      const bar = document.getElementById("recommendBar");
+      if (!bar) return new Set();
+      const rec = computeRecommendations(profiles);
+      if (!rec) {
+        bar.className = "recommend-bar";
+        bar.innerHTML = "";
+        return new Set();
+      }
+      const lockedAttr = switchInProgress ? "disabled" : "";
+      const ids = new Set();
+      const fmtMetric = (m) => {
+        if (!m || !m.valid) return "";
+        return m.estimated ? `${fmtPercent(m.percent, true)} ${t("refreshed_short")}` : fmtPercent(m.percent);
+      };
+      const sameBest = rec.gemini && rec.claude && rec.gemini.p.id === rec.claude.p.id;
+      let html = "";
+      if (sameBest) {
+        const best = rec.gemini;
+        ids.add(best.p.id);
+        const enc = encodeURIComponent(best.p.id);
+        const gTxt = fmtMetric(best.q.gemini);
+        const cTxt = fmtMetric(best.q.claude);
+        const detail = (gTxt && cTxt && gTxt !== cTxt)
+          ? `Gemini ${gTxt} · Claude ${cTxt}`
+          : (gTxt || cTxt);
+        html = `
+          <div class="recommend-items">
+            <div class="recommend-item">
+              <span class="pill green"><span class="dot"></span>${escapeHtml(t("rec_badge"))}</span>
+              <span class="recommend-label">${escapeHtml(t("rec_next_best"))}</span>
+              <span class="recommend-name">${escapeHtml(best.p.name)}</span>
+              ${detail ? `<span class="pill">${escapeHtml(detail)}</span>` : ""}
+            </div>
+          </div>
+          <button class="btn-primary btn-sm" ${lockedAttr} onclick="openSwitchConfirm('${enc}')">
+            ${escapeHtml(anyRunning ? t("btn_snapshot_switch") : t("btn_switch_open"))}
+          </button>`;
+      } else {
+        const chips = [];
+        if (rec.gemini) {
+          ids.add(rec.gemini.p.id);
+          const enc = encodeURIComponent(rec.gemini.p.id);
+          chips.push(`
+            <div class="recommend-item">
+              <span class="recommend-label">${escapeHtml(t("rec_best_gemini"))}</span>
+              <span class="recommend-name">${escapeHtml(rec.gemini.p.name)}</span>
+              <span class="pill green">${escapeHtml(fmtMetric(rec.gemini.q.gemini))}</span>
+              <button class="btn-sm" ${lockedAttr} onclick="openSwitchConfirm('${enc}')">${escapeHtml(t("btn_switch_short"))}</button>
+            </div>`);
+        }
+        if (rec.claude) {
+          ids.add(rec.claude.p.id);
+          const enc = encodeURIComponent(rec.claude.p.id);
+          chips.push(`
+            <div class="recommend-item">
+              <span class="recommend-label">${escapeHtml(t("rec_best_claude"))}</span>
+              <span class="recommend-name">${escapeHtml(rec.claude.p.name)}</span>
+              <span class="pill green">${escapeHtml(fmtMetric(rec.claude.q.claude))}</span>
+              <button class="btn-sm" ${lockedAttr} onclick="openSwitchConfirm('${enc}')">${escapeHtml(t("btn_switch_short"))}</button>
+            </div>`);
+        }
+        html = `<div class="recommend-items">${chips.join("")}</div>`;
+      }
+      bar.innerHTML = html;
+      bar.className = "recommend-bar show";
+      return ids;
+    }
+
+    function render() {
+      if (!appState) return;
+      document.getElementById("lastRefreshed").textContent = formatTimeShort(appState.refreshed_at);
+
+      // Process status pill
+      const pillRun = document.getElementById("pillRunning");
+      const banner = document.getElementById("procBanner");
+      const procs = appState.blocking_processes || [];
+      if (procs.length > 0) {
+        pillRun.className = "pill amber";
+        pillRun.innerHTML = `<span class="dot"></span>${escapeHtml(t("status_running", { count: procs.length }))}`;
+        const uniqueNames = [...new Set(procs.map(p => p.name))].join(", ");
+        banner.className = "banner show";
+        banner.innerHTML = t("banner_running_html", { names: escapeHtml(uniqueNames) });
+      } else {
+        pillRun.className = "pill green";
+        pillRun.innerHTML = `<span class="dot"></span>${escapeHtml(t("status_stopped"))}`;
+        banner.className = "banner";
+      }
+
+      // Backup status pill
+      const b = appState.initial_backup || {};
+      const pillBackup = document.getElementById("pillBackup");
+      const btnQuickBackup = document.getElementById("btnQuickBackup");
+      if (b.verified) {
+        pillBackup.className = "pill green";
+        pillBackup.innerHTML = `<span class="dot"></span>${escapeHtml(t("backup_verified", { count: formatInt(b.file_count) }))}`;
+        btnQuickBackup.style.display = "none";
+      } else {
+        pillBackup.className = "pill";
+        pillBackup.innerHTML = `<span class="dot"></span>${escapeHtml(t("backup_missing"))}`;
+        btnQuickBackup.style.display = procs.length === 0 ? "inline-flex" : "none";
+        btnQuickBackup.disabled = switchInProgress;
+      }
+
+      // Profiles list
+      const list = document.getElementById("profilesList");
+      const pillSummary = document.getElementById("pillSummary");
+      if (!appState.profiles || appState.profiles.length === 0) {
+        if (pillSummary) pillSummary.style.display = "none";
+        renderRecommendationBar([], false);
+        list.innerHTML = `<div class="card muted">${escapeHtml(t("empty_profiles"))}</div>`;
+        syncResetTracking();
+        return;
+      }
+      const anyRunning = procs.length > 0;
+      const recommendedIds = renderRecommendationBar(appState.profiles, anyRunning);
+
+      if (pillSummary) {
+        const totalCount = appState.profiles.length;
+        const readyCount = appState.profiles.filter(p => {
+          const q = getProfileQuotaSummary(p);
+          return (p.signed_in_hint || p.is_active) && q.valid && q.percent >= 50;
+        }).length;
+        if (totalCount > 1) {
+          pillSummary.style.display = "inline-flex";
+          pillSummary.className = readyCount > 0 ? "pill blue" : "pill";
+          pillSummary.textContent = t("summary_accounts", { total: totalCount, ready: readyCount });
+        } else {
+          pillSummary.style.display = "none";
+        }
+      }
+
+      if (viewMode === "compact") {
+        const animCompact = animateNextView === "compact";
+        const rowsHtml = appState.profiles.map((p, idx) => {
+          const q = getProfileQuotaSummary(p);
+          const emailShow = p.account_email || p.email || "";
+          const cd = formatCountdown(q.resetIso);
+          const encodedId = encodeURIComponent(p.id);
+          const lockedAttr = switchInProgress ? "disabled" : "";
+          const primaryLabel = p.is_active ? t("btn_open") : t("btn_switch_short");
+          const primaryClick = p.is_active
+            ? `openProfile('${encodedId}')`
+            : `openSwitchConfirm('${encodedId}')`;
+          const metricCell = (m) => {
+            if (!m.valid) return `<span class="muted small">${escapeHtml(t("unknown"))}</span>`;
+            const w = Math.max(0, Math.min(100, m.percent));
+            const lbl = fmtPercent(m.percent, m.estimated);
+            return `
+              <div class="compact-metric">
+                <div class="compact-metric-top">
+                  <span>${lbl}</span>
+                  ${m.estimated ? `<span class="small" style="color:#6ee7b7">${escapeHtml(t("refreshed_short"))}</span>` : ""}
+                </div>
+                <div class="progress-track mini">
+                  <div class="progress-fill" style="width:${w}%; background:${quotaColor(m.percent)}"></div>
+                </div>
+              </div>`;
+          };
+          const rowAnimAttr = animCompact ? `style="--stagger:${idx * 50}ms"` : "";
+          return `
+            <div class="compact-row ${p.is_active ? "active" : ""} ${animCompact ? "anim-row-in" : ""}" ${rowAnimAttr}>
+              <div class="compact-name-cell">
+                <div class="compact-name-line">
+                  <span>${escapeHtml(p.name)}</span>
+                  ${p.is_active ? `<span class="pill blue" style="font-size:10.5px;padding:1px 7px">${escapeHtml(t("badge_active"))}</span>` : ""}
+                  ${!p.is_active && recommendedIds.has(p.id) ? `<span class="pill green" style="font-size:10.5px;padding:1px 7px">${escapeHtml(t("rec_badge"))}</span>` : ""}
+                </div>
+                <div class="compact-email">${escapeHtml(emailShow || (p.signed_in_hint ? t("session_saved") : t("session_none")))}</div>
+              </div>
+              <div>${metricCell(q.gemini)}</div>
+              <div>${metricCell(q.claude)}</div>
+              <div class="compact-countdown ${cd.ready ? "countdown-ready" : ""}" data-reset="${escapeHtml(q.resetIso)}">${escapeHtml(cd.text)}</div>
+              <div class="card-actions">
+                <button class="btn-primary btn-sm" ${lockedAttr} onclick="${primaryClick}">${escapeHtml(primaryLabel)}</button>
+                <button class="btn-sm" ${lockedAttr} onclick="openEditModal('${encodedId}')">${escapeHtml(t("btn_edit"))}</button>
+                <button class="btn-danger btn-sm" ${(p.is_active || switchInProgress) ? "disabled" : ""} onclick="openDeleteModal('${encodedId}')">${escapeHtml(t("btn_delete"))}</button>
+              </div>
+            </div>`;
+        }).join("");
+        list.innerHTML = `
+          <div class="compact-table ${animCompact ? "anim-compact-in" : ""}">
+            <div class="compact-row compact-head">
+              <span>${escapeHtml(t("col_account"))}</span>
+              <span>Gemini</span>
+              <span>Claude</span>
+              <span>${escapeHtml(t("col_reset"))}</span>
+              <span>${escapeHtml(t("col_actions"))}</span>
+            </div>
+            ${rowsHtml}
+          </div>`;
+        syncResetTracking();
+        return;
+      }
+
+      const animCards = animateNextView === "cards";
+      list.innerHTML = appState.profiles.map((p, idx) => {
+        const q = getProfileQuotaSummary(p);
+        const live = q.live;
+        const emailShow = p.account_email || p.email || "";
+        const hasLive = q.hasLive;
+        const liveModels = (live && Array.isArray(live.models)) ? live.models : [];
+        const pctValid = q.valid;
+        const pctNum = q.percent;
+        const pctText = pctValid
+          ? fmtPercent(pctNum, q.estimated)
+          : t("unknown");
+        const pctWidth = pctValid ? Math.max(0, Math.min(100, pctNum)) : 0;
+        const resetIso = q.resetIso;
+        const cd = formatCountdown(resetIso);
+        const encodedId = encodeURIComponent(p.id);
+        const openTitle = p.is_active
+          ? t("title_open_active")
+          : (anyRunning ? t("title_switch_running") : t("title_switch_stopped"));
+        const primaryLabel = p.is_active
+          ? t("btn_open")
+          : (anyRunning ? t("btn_snapshot_close_switch") : t("btn_switch_open"));
+        const primaryClick = p.is_active
+          ? `openProfile('${encodedId}')`
+          : `openSwitchConfirm('${encodedId}')`;
+        const lockedAttr = switchInProgress ? "disabled" : "";
+
+        const isLiveNow = hasLive && p.is_active && procs.length > 0;
+        const liveBadge = hasLive
+          ? (q.estimated
+              ? `<span class="pill green live-badge"><span class="dot"></span>${escapeHtml(t("badge_refreshed_est"))}</span>`
+              : (isLiveNow
+                  ? `<span class="pill green live-badge"><span class="dot"></span>${escapeHtml(t("badge_live"))}</span>`
+                  : `<span class="pill blue live-badge">${escapeHtml(t("badge_last_snapshot"))}</span>`))
+          : (q.estimated
+              ? `<span class="pill green live-badge"><span class="dot"></span>${escapeHtml(t("badge_refreshed_est"))}</span>`
+              : "");
+        const livePlan = hasLive && (live.plan || live.tier) ? escapeHtml(live.plan || live.tier) : "";
+        const quotaLabel = (hasLive || q.estimated)
+          ? `${liveBadge}${livePlan ? ` <span class="muted">${livePlan}</span>` : ""}`
+          : `<span class="muted">${escapeHtml(translateQuotaStatus(p))}</span>`;
+
+        const usageRingSvg = (pct, valid) => {
+          const r = 7;
+          const circ = 2 * Math.PI * r;
+          const clamped = valid ? Math.max(0, Math.min(100, pct)) : 0;
+          const offset = circ * (1 - clamped / 100);
+          const stroke = valid ? quotaColor(clamped) : "#334155";
+          return `
+            <svg class="usage-ring" viewBox="0 0 18 18" aria-hidden="true">
+              <circle cx="9" cy="9" r="${r}" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2.2"/>
+              <circle cx="9" cy="9" r="${r}" fill="none" stroke="${stroke}" stroke-width="2.2"
+                stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"/>
+            </svg>`;
+        };
+
+        const poolWindow = (eff) => ({
+          percent: eff.percent,
+          valid: eff.valid,
+          estimated: eff.estimated,
+          resetAt: eff.resetAt,
+          source: "live"
+        });
+
+        const resolveBrandWindows = (brandKey) => {
+          const matched = q.effPools.filter(({ pool }) =>
+            String(pool.name || "").toLowerCase().includes(brandKey)
+          );
+          const weeklyPool = matched.find(({ eff }) => eff.limitKind === "weekly");
+          const shortPool = matched.find(({ eff }) => eff.limitKind === "5h");
+          const liveWeekly = (q.live && q.live.weekly_limits && typeof q.live.weekly_limits === "object")
+            ? q.live.weekly_limits[brandKey]
+            : null;
+          const savedWeekly = (p.weekly_limits && typeof p.weekly_limits === "object")
+            ? p.weekly_limits[brandKey]
+            : null;
+          const wl = liveWeekly || savedWeekly;
+          let weekly = weeklyPool ? poolWindow(weeklyPool.eff) : null;
+          const short5h = shortPool ? poolWindow(shortPool.eff) : null;
+          if (!weekly && wl && (wl.percent !== null && wl.percent !== undefined || wl.reset_at)) {
+            const exp = isResetExpired(wl.reset_at);
+            const rawNum = (wl.percent === null || wl.percent === undefined) ? null : Number(wl.percent);
+            const pctVal = exp ? 100 : (rawNum !== null && isFinite(rawNum) ? rawNum : null);
+            weekly = {
+              percent: pctVal,
+              valid: pctVal !== null,
+              estimated: exp,
+              resetAt: wl.reset_at || "",
+              source: wl.source || "manual"
+            };
+          }
+          return { weekly, short5h };
+        };
+
+        const renderUsageLimitRow = (label, data, isWeekly) => {
+          if (!data) {
+            return `
+              <div class="usage-limit-row">
+                <div class="usage-limit-left">
+                  <span class="usage-limit-name">${escapeHtml(label)}</span>
+                  <span class="usage-limit-sub">${escapeHtml(isWeekly ? t("limit_no_local_data") : t("limit_no_data"))}</span>
+                </div>
+                <div class="usage-limit-right">
+                  ${isWeekly
+                    ? `<button class="usage-set-btn" ${lockedAttr} onclick="openEditModal('${encodedId}')">${escapeHtml(t("btn_set"))}</button>`
+                    : `<span class="muted small">-</span>`}
+                </div>
+              </div>`;
+          }
+          const pctStr = data.valid
+            ? fmtPercent(data.percent, data.estimated)
+            : "?";
+          const subHtml = data.estimated
+            ? `<span style="color:#6ee7b7">${escapeHtml(isWeekly ? t("limit_weekly_may_reset") : t("limit_5h_refreshed"))}</span>`
+            : (data.resetAt
+                ? `<span data-reset-mini="${escapeHtml(data.resetAt)}">${escapeHtml(formatCountdownShort(data.resetAt))}</span> · ${escapeHtml(formatTimeShort(data.resetAt))}`
+                : escapeHtml(isWeekly && data.source === "manual" ? t("limit_manual_entry") : t("limit_ready")));
+          return `
+            <div class="usage-limit-row">
+              <div class="usage-limit-left">
+                <span class="usage-limit-name">${escapeHtml(label)}</span>
+                <span class="usage-limit-sub">${subHtml}</span>
+              </div>
+              <div class="usage-limit-right">
+                <span class="usage-limit-pct">${pctStr}</span>
+                ${usageRingSvg(data.percent, data.valid)}
+              </div>
+            </div>`;
+        };
+
+        const gemWin = resolveBrandWindows("gemini");
+        const claWin = resolveBrandWindows("claude");
+        const usageGroupsHtml = (hasLive || p.weekly_limits) ? `
+          <div class="usage-groups">
+            <div class="usage-group">
+              <div class="usage-group-title">${escapeHtml(t("group_gemini"))}</div>
+              ${renderUsageLimitRow(t("label_weekly_limit"), gemWin.weekly, true)}
+              ${renderUsageLimitRow(t("label_5h_limit"), gemWin.short5h, false)}
+            </div>
+            <div class="usage-group">
+              <div class="usage-group-title">${escapeHtml(t("group_claude"))}</div>
+              ${renderUsageLimitRow(t("label_weekly_limit"), claWin.weekly, true)}
+              ${renderUsageLimitRow(t("label_5h_limit"), claWin.short5h, false)}
+            </div>
+          </div>` : "";
+
+        const modelRows = liveModels.map(m => {
+          const expired = isResetExpired(m.reset_at);
+          const mp = expired ? 100 : Number(m.percent);
+          const mpText = isFinite(mp) ? fmtPercent(mp, expired) : "?";
+          return `
+            <div class="model-row">
+              <span>${escapeHtml(m.name || "Model")}</span>
+              <span>${mpText}${m.reset_at ? ` &middot; ${expired ? escapeHtml(t("refreshed_short")) : escapeHtml(formatTimeShort(m.reset_at))}` : ""}</span>
+            </div>`;
+        }).join("");
+
+        const liveMeta = hasLive ? `
+          <div class="live-meta">
+            <span>${escapeHtml(t("last_live_read", { time: formatTimeShort(live.last_synced_at) }))}</span>
+            ${q.estimated
+              ? `<span>${escapeHtml(q.mainLimitKind === "weekly" ? t("est_weekly_expired") : t("est_5h_expired"))}</span>`
+              : (!isLiveNow && p.is_active ? `<span>${escapeHtml(t("closed_showing_snapshot"))}</span>` : "")}
+          </div>` : "";
+
+        const liveBreakdown = (hasLive || p.weekly_limits) ? `
+          ${usageGroupsHtml}
+          ${modelRows ? `<details class="model-details"><summary>${escapeHtml(t("model_breakdown", { count: liveModels.length }))}</summary><div class="model-list">${modelRows}</div></details>` : ""}
+        ` : "";
+
+        const cardAnimAttr = animCards ? `style="--stagger:${idx * 65}ms"` : "";
+        return `
+          <div class="card ${p.is_active ? "active" : ""} ${animCards ? "anim-card-in" : ""}" ${cardAnimAttr}>
+            <div class="card-top">
+              <div>
+                <div class="profile-title">
+                  <span class="profile-name">${escapeHtml(p.name)}</span>
+                  ${p.is_active ? `<span class="pill blue">${escapeHtml(t("badge_active"))}</span>` : ""}
+                  ${!p.is_active && recommendedIds.has(p.id) ? `<span class="pill green"><span class="dot"></span>${escapeHtml(t("rec_badge"))}</span>` : ""}
+                  ${p.plan_tier ? `<span class="pill green">${escapeHtml(p.plan_tier)}</span>` : ""}
+                  ${p.is_active
+                    ? (p.signed_in_hint
+                        ? `<span class="pill green">${escapeHtml(t("session_open"))}</span>`
+                        : `<span class="pill amber">${escapeHtml(t("session_waiting"))}</span>`)
+                    : (p.signed_in_hint
+                        ? `<span class="pill">${escapeHtml(t("session_saved"))}</span>`
+                        : `<span class="pill muted">${escapeHtml(t("session_none"))}</span>`)}
+                </div>
+                <div class="profile-meta">
+                  ${emailShow ? `<span>${escapeHtml(t("meta_account"))} <strong>${escapeHtml(emailShow)}</strong></span>` : ""}
+                  ${p.note ? `<span>${escapeHtml(t("meta_note"))} ${escapeHtml(p.note)}</span>` : ""}
+                  ${p.last_activity_at ? `<span>${escapeHtml(t("meta_last_log"))} ${escapeHtml(formatTimeShort(p.last_activity_at))}</span>` : ""}
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-primary" ${lockedAttr} title="${escapeHtml(openTitle)}"
+                  onclick="${primaryClick}">
+                  ${escapeHtml(primaryLabel)}
+                </button>
+                <button ${lockedAttr} onclick="openEditModal('${encodedId}')">${escapeHtml(t("btn_edit"))}</button>
+                <button class="btn-danger" ${(p.is_active || switchInProgress) ? "disabled" : ""}
+                  title="${escapeHtml(p.is_active ? t("title_cannot_delete_active") : t("title_delete_profile"))}"
+                  onclick="openDeleteModal('${encodedId}')">${escapeHtml(t("btn_delete"))}</button>
+              </div>
+            </div>
+
+            <div class="quota-box">
+              <div class="quota-panel">
+                <div>
+                  <div class="quota-header">
+                    <span>${quotaLabel}</span>
+                    <strong class="quota-pct-readout">${pctText}</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${pctWidth}%; background:${quotaColor(pctValid ? pctNum : null)}"></div>
+                  </div>
+                  ${liveMeta}
+                  ${liveBreakdown}
+                </div>
+                <div class="quick-row">
+                  <span>${escapeHtml(hasLive ? t("quick_override") : t("quick_quota"))}</span>
+                  ${[100, 75, 50, 25, 0].map(v =>
+                    `<button class="btn-sm" ${lockedAttr} onclick="quickSetQuota('${encodedId}', ${v})">${fmtPercent(v)}</button>`
+                  ).join("")}
+                </div>
+              </div>
+
+              <div class="reset-panel">
+                <div>
+                  <div class="quota-header">
+                    <span class="muted">
+                      ${escapeHtml(t("quota_reset_heading"))}
+                      ${q.mainLimitKind === "weekly"
+                        ? `<span class="limit-tag weekly" style="margin-left:5px">${escapeHtml(t("tag_weekly"))}</span>`
+                        : (q.mainLimitKind === "5h"
+                            ? `<span class="limit-tag short" style="margin-left:5px">${escapeHtml(t("tag_5h"))}</span>`
+                            : "")}
+                    </span>
+                    <span class="small muted">${resetIso ? escapeHtml(formatTimeShort(resetIso)) : ""}</span>
+                  </div>
+                  <div class="countdown-val ${cd.ready ? "countdown-ready" : ""}" data-reset="${escapeHtml(resetIso)}">
+                    ${escapeHtml(cd.text)}
+                  </div>
+                  ${q.weeklyResetIso && q.weeklyResetIso !== resetIso ? (() => {
+                    const wcd = formatCountdown(q.weeklyResetIso);
+                    return `
+                      <div class="weekly-box">
+                        <span class="muted">${escapeHtml(t("weekly_reset_label", { time: formatTimeShort(q.weeklyResetIso) }))}</span>
+                        <span class="weekly-box-val ${wcd.ready ? "countdown-ready" : ""}" data-reset="${escapeHtml(q.weeklyResetIso)}">${escapeHtml(wcd.text)}</span>
+                      </div>`;
+                  })() : ""}
+                </div>
+                <div class="quick-row">
+                  <span>${escapeHtml(t("quick_countdown"))}</span>
+                  <button class="btn-sm" ${lockedAttr} onclick="quickSetReset('${encodedId}', 5)">${escapeHtml(t("btn_5h"))}</button>
+                  <button class="btn-sm" ${lockedAttr} onclick="quickSetReset('${encodedId}', 24)">${escapeHtml(t("btn_24h"))}</button>
+                  <button class="btn-sm" ${lockedAttr} title="${escapeHtml(t("title_7d_weekly"))}" onclick="quickSetWeeklyReset('${encodedId}', 7)">${escapeHtml(t("btn_7d_weekly"))}</button>
+                  <button class="btn-sm" ${lockedAttr} onclick="quickClearReset('${encodedId}')">${escapeHtml(t("btn_clear"))}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      syncResetTracking();
+    }
+
+    // Purely client-side clock tick for countdown display & local reset
+    // notifications (ZERO network/API calls).
+    setInterval(() => {
+      let crossedZero = false;
+      document.querySelectorAll("[data-reset]").forEach(el => {
+        const iso = el.getAttribute("data-reset");
+        if (!iso) return;
+        const wasReady = el.classList.contains("countdown-ready");
+        const cd = formatCountdown(iso);
+        el.textContent = cd.text;
+        const baseCls = el.classList.contains("compact-countdown")
+          ? "compact-countdown"
+          : (el.classList.contains("weekly-box-val") ? "weekly-box-val" : "countdown-val");
+        el.className = `${baseCls} ${cd.ready ? "countdown-ready" : ""}`;
+        if (!wasReady && cd.ready) crossedZero = true;
+      });
+      document.querySelectorAll("[data-reset-mini]").forEach(el => {
+        const iso = el.getAttribute("data-reset-mini");
+        if (!iso) return;
+        const txt = formatCountdownShort(iso);
+        const refreshedText = t("refreshed_short");
+        if (txt === refreshedText && el.textContent !== refreshedText) crossedZero = true;
+        el.textContent = txt;
+      });
+      syncResetTracking();
+      if (crossedZero) render();
+    }, 1000);
+
+    async function loadInitial() {
+      try {
+        appState = await api("/api/state");
+        render();
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    async function manualRefresh() {
+      cancelPostSwitchRefresh();
+      const btn = document.getElementById("btnRefresh");
+      btn.disabled = true;
+      btn.textContent = t("btn_refreshing");
+      try {
+        const res = await api("/api/refresh", "POST");
+        appState = res;
+        render();
+        if (res.live_quota) {
+          showToast(t("toast_live_updated", { time: formatTimeShort(res.live_quota.last_synced_at) }));
+        } else if (res.live_quota_error) {
+          if (res.is_antigravity_running) {
+            showToast(t("toast_local_updated_err", { err: res.live_quota_error }), "err");
+          } else {
+            showToast(t("toast_local_updated_closed"));
+          }
+        } else {
+          showToast(t("toast_local_updated_ro"));
+        }
+      } catch (e) {
+        showToast(e.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t("btn_refresh");
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // Safe profile switch: confirmation -> live snapshot -> graceful close
+    // -> wait for processes/locks -> swap -> launch (NDJSON step stream)
+    // ---------------------------------------------------------------------
+
+    const SWITCH_STEP_KEYS = ["snapshot", "close", "swap", "launch"];
+
+    function getSwitchStepText(step, status) {
+      const normalized = status === "start" ? "active" : status;
+      const key = `step_${step}_${normalized}`;
+      const dict = I18N[currentLang] || I18N.en;
+      if (Object.prototype.hasOwnProperty.call(dict, key)) return t(key);
+      return t(`step_${step}_done`);
+    }
+
+    function setSwitchStep(step, status) {
+      const row = document.querySelector(`#switchSteps [data-step="${step}"]`);
+      if (!row || !SWITCH_STEP_KEYS.includes(step)) return;
+      row.classList.remove("active", "done", "skipped", "error");
+      const icon = row.querySelector(".step-icon");
+      const label = row.querySelector(".step-text");
+      if (status === "start" || status === "active") {
+        row.classList.add("active");
+        icon.textContent = "…";
+        label.textContent = getSwitchStepText(step, "active");
+      } else if (status === "done") {
+        row.classList.add("done");
+        icon.textContent = "✓";
+        label.textContent = getSwitchStepText(step, "done");
+      } else if (status === "skipped") {
+        row.classList.add("skipped");
+        icon.textContent = "–";
+        label.textContent = getSwitchStepText(step, "skipped");
+      } else if (status === "error") {
+        row.classList.add("error");
+        icon.textContent = "✕";
+      } else {
+        icon.textContent = "○";
+        label.textContent = getSwitchStepText(step, "pending");
+      }
+    }
+
+    function progressStatsText(evt) {
+      const bytesTotal = Number(evt.bytes_total) || 0;
+      const filesTotal = Number(evt.files_total) || 0;
+      const parts = [];
+      if (bytesTotal > 0) {
+        parts.push(`${formatBytes(evt.bytes_done || 0)} / ${formatBytes(bytesTotal)}`);
+      }
+      if (filesTotal > 0) {
+        parts.push(t("files_count", { done: formatInt(evt.files_done || 0), total: formatInt(filesTotal) }));
+      }
+      return parts.join(" · ");
+    }
+
+    function resetSwitchProgressUi() {
+      switchProgressPercent = 0;
+      const box = document.getElementById("switchProgress");
+      if (!box) return;
+      box.style.display = "none";
+      box.classList.remove("indeterminate", "verifying", "done", "error");
+      document.getElementById("switchProgressLabel").textContent = t("progress_preparing");
+      document.getElementById("switchProgressPct").textContent = "";
+      document.getElementById("switchProgressStats").textContent = "";
+      document.getElementById("switchProgressFill").style.width = "0%";
+      document.getElementById("switchProgressHint").classList.remove("show");
+      const track = document.getElementById("switchProgressTrack");
+      track.removeAttribute("aria-valuenow");
+      track.removeAttribute("aria-valuetext");
+    }
+
+    function updateSwitchProgress({ mode = "", label = "", pctText = "", stats = "", percent = null, hint = false }) {
+      const box = document.getElementById("switchProgress");
+      if (!box) return;
+      box.style.display = "block";
+      box.classList.remove("indeterminate", "verifying", "done", "error");
+      if (mode) box.classList.add(mode);
+      document.getElementById("switchProgressLabel").textContent = label;
+      document.getElementById("switchProgressPct").textContent = pctText;
+      document.getElementById("switchProgressStats").textContent = stats;
+      document.getElementById("switchProgressHint").classList.toggle("show", !!hint);
+      const fill = document.getElementById("switchProgressFill");
+      const track = document.getElementById("switchProgressTrack");
+      if (mode === "indeterminate") {
+        fill.style.width = "";
+        track.removeAttribute("aria-valuenow");
+        track.setAttribute("aria-valuetext", label);
+      } else if (percent !== null && percent !== undefined && isFinite(Number(percent))) {
+        const clamped = Math.max(0, Math.min(100, Number(percent)));
+        fill.style.width = `${clamped}%`;
+        track.setAttribute("aria-valuenow", String(Math.round(clamped)));
+        track.setAttribute("aria-valuetext", `${label} ${fmtPercent(Math.round(clamped))}`);
+      } else {
+        track.removeAttribute("aria-valuenow");
+        track.setAttribute("aria-valuetext", label);
+      }
+    }
+
+    function showSwitchIndeterminate(label, stats = "", hint = false) {
+      updateSwitchProgress({
+        mode: "indeterminate",
+        label,
+        pctText: "",
+        stats,
+        percent: null,
+        hint
+      });
+    }
+
+    function handleProgressEvent(evt) {
+      const phase = evt.phase;
+      const shownPercent = Number(evt.percent);
+      if (phase === "backup_scan") {
+        switchProgressPercent = 0;
+        updateSwitchProgress({
+          mode: "indeterminate",
+          label: t("prog_backup_scan_label"),
+          pctText: "",
+          stats: t("prog_backup_scan_stats"),
+          percent: null,
+          hint: true
+        });
+        return;
+      }
+      if (phase === "backup_copy") {
+        const p = isFinite(shownPercent) ? Math.max(0, Math.min(100, shownPercent)) : 0;
+        switchProgressPercent = p;
+        updateSwitchProgress({
+          mode: "",
+          label: t("prog_backup_copy_label"),
+          pctText: fmtPercent(p),
+          stats: progressStatsText(evt),
+          percent: p,
+          hint: true
+        });
+        return;
+      }
+      if (phase === "backup_verify" || phase === "backup_finalize") {
+        switchProgressPercent = 100;
+        updateSwitchProgress({
+          mode: "verifying",
+          label: phase === "backup_verify" ? t("prog_backup_verify_label") : t("prog_backup_finalize_label"),
+          pctText: phase === "backup_verify" ? t("prog_verifying") : t("prog_finishing"),
+          stats: progressStatsText(evt),
+          percent: 100,
+          hint: true
+        });
+        return;
+      }
+      if (phase === "profile_swap") {
+        switchProgressPercent = 100;
+        updateSwitchProgress({
+          mode: "verifying",
+          label: t("prog_swap_label"),
+          pctText: t("prog_finishing"),
+          stats: "",
+          percent: 100,
+          hint: true
+        });
+      }
+    }
+
+    function updateStepProgress(evt) {
+      if (!evt || evt.type !== "step" || evt.status !== "start") return;
+      if (evt.step === "snapshot") {
+        showSwitchIndeterminate(t("prog_snapshot_label"));
+      } else if (evt.step === "close") {
+        showSwitchIndeterminate(t("prog_close_label"));
+      } else if (evt.step === "swap") {
+        if (switchProgressPercent < 100) {
+          showSwitchIndeterminate(t("prog_swap_short_label"));
+        }
+      } else if (evt.step === "launch") {
+        if (switchProgressPercent >= 100) {
+          updateSwitchProgress({
+            mode: "verifying",
+            label: t("prog_launch_label"),
+            pctText: t("prog_finishing"),
+            stats: "",
+            percent: 100,
+            hint: true
+          });
+        } else {
+          showSwitchIndeterminate(t("prog_launch_label"));
+        }
+      }
+    }
+
+    function resetSwitchModalUi() {
+      for (const step of SWITCH_STEP_KEYS) setSwitchStep(step, "pending");
+      resetSwitchProgressUi();
+      const warning = document.getElementById("switchWarning");
+      warning.textContent = "";
+      warning.classList.remove("show");
+      const err = document.getElementById("switchError");
+      err.textContent = "";
+      err.classList.remove("show");
+      const summary = document.getElementById("switchSummary");
+      summary.textContent = "";
+      summary.classList.remove("show");
+    }
+
+    function showSwitchWarning(message) {
+      if (!message) return;
+      const warning = document.getElementById("switchWarning");
+      warning.textContent = t("warning_prefix", { msg: message });
+      warning.classList.add("show");
+    }
+
+    function openSwitchConfirm(encodedId) {
+      if (switchInProgress) return;
+      const id = decodeURIComponent(encodedId);
+      const p = appState && appState.profiles ? appState.profiles.find(x => x.id === id) : null;
+      if (!p || p.is_active) return;
+      const procs = (appState && appState.blocking_processes) || [];
+      const running = procs.length > 0;
+      pendingSwitch = { id: p.id, name: p.name || p.id, running };
+      resetSwitchModalUi();
+      document.getElementById("switchTitle").textContent = t("switch_title_confirm");
+      const confirmText = document.getElementById("switchConfirmText");
+      confirmText.style.display = "";
+      const noLoginNote = (!p.has_saved_login && !p.is_active)
+        ? t("switch_no_login_note")
+        : "";
+      const baseText = running
+        ? t("switch_confirm_running", { name: p.name })
+        : t("switch_confirm_stopped", { name: p.name });
+      confirmText.textContent = `${baseText} ${t("switch_confirm_tail", { note: noLoginNote })}`;
+      document.getElementById("switchSteps").style.display = "none";
+      const cancelBtn = document.getElementById("btnSwitchCancel");
+      cancelBtn.textContent = t("btn_cancel_alt");
+      cancelBtn.disabled = false;
+      const confirmBtn = document.getElementById("btnSwitchConfirm");
+      confirmBtn.style.display = "";
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = running ? t("btn_snapshot_close_switch") : t("btn_switch_open");
+      openModal("modalSwitch");
+    }
+
+    function cancelSwitchModal() {
+      if (switchInProgress) return;
+      pendingSwitch = null;
+      closeModal("modalSwitch");
+    }
+
+    function prepareSwitchProgress() {
+      document.getElementById("switchTitle").textContent = t("switch_title_progress");
+      document.getElementById("switchConfirmText").style.display = "none";
+      document.getElementById("switchSteps").style.display = "flex";
+      resetSwitchModalUi();
+      showSwitchIndeterminate(t("progress_preparing"));
+      const cancelBtn = document.getElementById("btnSwitchCancel");
+      cancelBtn.textContent = t("btn_please_wait");
+      cancelBtn.disabled = true;
+      document.getElementById("btnSwitchConfirm").style.display = "none";
+    }
+
+    function handleSwitchEvent(evt) {
+      if (!evt || typeof evt !== "object") return null;
+      if (evt.type === "step") {
+        setSwitchStep(evt.step, evt.status);
+        updateStepProgress(evt);
+        return null;
+      }
+      if (evt.type === "progress") {
+        handleProgressEvent(evt);
+        return null;
+      }
+      if (evt.type === "warning") {
+        showSwitchWarning(evt.message || "");
+        return null;
+      }
+      if (evt.type === "error") {
+        return { error: evt.error || t("err_switch_failed_default"), warning: evt.warning || "" };
+      }
+      if (evt.type === "done") {
+        return { done: evt };
+      }
+      return null;
+    }
+
+    function showSwitchFailureUi(title, message) {
+      document.getElementById("switchTitle").textContent = title;
+      const errorBox = document.getElementById("switchError");
+      errorBox.textContent = message;
+      errorBox.classList.add("show");
+      updateSwitchProgress({
+        mode: "error",
+        label: t("prog_error_label"),
+        pctText: t("prog_error_pct"),
+        stats: "",
+        percent: null,
+        hint: false
+      });
+      const activeRow = document.querySelector("#switchSteps .switch-step.active");
+      if (activeRow) {
+        activeRow.classList.remove("active");
+        activeRow.classList.add("error");
+        activeRow.querySelector(".step-icon").textContent = "✕";
+      }
+      const cancelBtn = document.getElementById("btnSwitchCancel");
+      cancelBtn.textContent = t("btn_close");
+      cancelBtn.disabled = false;
+    }
+
+    async function consumeNdjsonResponse(res, onEvent) {
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder("utf-8");
+      let buffer = "";
+      const processLine = (line) => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        let evt;
+        try { evt = JSON.parse(trimmed); } catch (_) { return; }
+        onEvent(evt);
+      };
+      while (true) {
+        const { value, done } = await reader.read();
+        if (value) buffer += decoder.decode(value, { stream: true });
+        let newlineIndex;
+        while ((newlineIndex = buffer.indexOf("\n")) >= 0) {
+          processLine(buffer.slice(0, newlineIndex));
+          buffer = buffer.slice(newlineIndex + 1);
+        }
+        if (done) break;
+      }
+      buffer += decoder.decode();
+      if (buffer.trim()) processLine(buffer);
+    }
+
+    function finishSwitchSuccess(doneEvent) {
+      if (doneEvent.state) appState = doneEvent.state;
+      if (doneEvent.snapshot_warning) showSwitchWarning(doneEvent.snapshot_warning);
+      document.getElementById("switchTitle").textContent = t("switch_title_done");
+      const summary = document.getElementById("switchSummary");
+      const activeProfile = ((appState && appState.profiles) || []).find(p => p.is_active);
+      const prefix = activeProfile ? t("switch_summary_prefix", { name: activeProfile.name }) : "";
+      summary.textContent = `${prefix}${doneEvent.swap?.message || t("switch_summary_fallback")} ${t("switch_summary_launched")}`;
+      summary.classList.add("show");
+      switchProgressPercent = 100;
+      updateSwitchProgress({
+        mode: "done",
+        label: t("prog_done_label"),
+        pctText: fmtPercent(100),
+        stats: "",
+        percent: 100,
+        hint: false
+      });
+      const cancelBtn = document.getElementById("btnSwitchCancel");
+      cancelBtn.textContent = t("btn_close");
+      cancelBtn.disabled = false;
+      const needsSignIn = !!(doneEvent.swap && doneEvent.swap.needs_sign_in);
+      showToast(
+        doneEvent.snapshot_warning
+          ? t("toast_switch_warning", { msg: doneEvent.snapshot_warning })
+          : (needsSignIn
+              ? t("toast_switch_signin")
+              : t("toast_switch_done"))
+      );
+      if (!needsSignIn) {
+        schedulePostSwitchQuotaRead();
+      }
+    }
+
+    async function confirmSwitch() {
+      if (switchInProgress || !pendingSwitch) return;
+      cancelPostSwitchRefresh();
+      const target = pendingSwitch;
+      pendingSwitch = null;
+      switchInProgress = true;
+      render();
+      prepareSwitchProgress();
+      try {
+        const res = await fetch(`/api/profiles/${encodeURIComponent(target.id)}/switch`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}"
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        const contentType = res.headers.get("Content-Type") || "";
+        if (contentType.includes("application/x-ndjson") && res.body) {
+          let doneEvent = null;
+          let errorEvent = null;
+          await consumeNdjsonResponse(res, (evt) => {
+            const outcome = handleSwitchEvent(evt);
+            if (!outcome) return;
+            if (outcome.error) errorEvent = outcome;
+            if (outcome.done) doneEvent = outcome.done;
+          });
+          if (errorEvent) {
+            if (errorEvent.warning) showSwitchWarning(errorEvent.warning);
+            throw new Error(errorEvent.error);
+          }
+          if (!doneEvent || doneEvent.ok === false) {
+            throw new Error((doneEvent && doneEvent.error) || t("err_switch_stream_incomplete"));
+          }
+          finishSwitchSuccess(doneEvent);
+        } else {
+          const doneEvent = await res.json();
+          if (!doneEvent || doneEvent.ok === false) {
+            throw new Error((doneEvent && doneEvent.error) || t("err_switch_failed_default"));
+          }
+          for (const step of ["snapshot", "close", "swap", "launch"]) {
+            setSwitchStep(step, step === "close" && !target.running ? "skipped" : "done");
+          }
+          finishSwitchSuccess(doneEvent);
+        }
+      } catch (e) {
+        const message = (e && e.message) ? e.message : String(e);
+        showSwitchFailureUi(t("switch_title_failed"), message);
+        try {
+          appState = await api("/api/state");
+        } catch (_) {}
+      } finally {
+        switchInProgress = false;
+        render();
+      }
+    }
+
+    async function openProfile(encodedId) {
+      if (switchInProgress) return;
+      const id = decodeURIComponent(encodedId);
+      try {
+        const res = await api(`/api/profiles/${encodedId}/open`, "POST");
+        appState = res.state;
+        render();
+        showToast(res.swap?.message || t("toast_launched"));
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    async function quickSetQuota(encodedId, pct) {
+      try {
+        const res = await api(`/api/profiles/${encodedId}/update`, "POST", { manual_quota_percent: pct });
+        appState = res.state;
+        render();
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    async function quickSetReset(encodedId, hours) {
+      const target = new Date(Date.now() + hours * 3600 * 1000).toISOString();
+      try {
+        const res = await api(`/api/profiles/${encodedId}/update`, "POST", { manual_reset_at: target });
+        appState = res.state;
+        render();
+        showToast(t("toast_reset_hours", { hours }));
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    async function quickSetWeeklyReset(encodedId, days) {
+      const target = new Date(Date.now() + days * 86400 * 1000).toISOString();
+      try {
+        const res = await api(`/api/profiles/${encodedId}/update`, "POST", { manual_weekly_reset_at: target });
+        appState = res.state;
+        render();
+        showToast(t("toast_weekly_days", { days }));
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    async function quickClearReset(encodedId) {
+      try {
+        const res = await api(`/api/profiles/${encodedId}/update`, "POST", { manual_reset_at: null, manual_weekly_reset_at: null });
+        appState = res.state;
+        render();
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function openNewProfileModal() {
+      document.getElementById("newName").value = "";
+      document.getElementById("newEmail").value = "";
+      document.getElementById("newNote").value = "";
+      openModal("modalNew");
+      document.getElementById("newName").focus();
+    }
+
+    async function submitNewProfile() {
+      const name = document.getElementById("newName").value.trim();
+      const email = document.getElementById("newEmail").value.trim();
+      const note = document.getElementById("newNote").value.trim();
+      if (!name) return showToast(t("toast_name_required"), "err");
+      try {
+        const res = await api("/api/profiles", "POST", { name, email, note });
+        appState = res.state;
+        closeModal("modalNew");
+        render();
+        showToast(t("toast_profile_created", { name }));
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    function openEditModal(encodedId) {
+      const id = decodeURIComponent(encodedId);
+      const p = appState.profiles.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("editId").value = p.id;
+      document.getElementById("editName").value = p.name || "";
+      document.getElementById("editEmail").value = p.email || "";
+      document.getElementById("editNote").value = p.note || "";
+      document.getElementById("editQuota").value = (p.manual_quota_percent ?? "");
+      document.getElementById("editReset").value = toDatetimeLocalValue(p.manual_reset_at);
+      document.getElementById("editWeeklyReset").value = toDatetimeLocalValue(p.manual_weekly_reset_at);
+      const wl = (p.weekly_limits && typeof p.weekly_limits === "object") ? p.weekly_limits : {};
+      document.getElementById("editWeeklyGeminiPct").value = (wl.gemini && wl.gemini.percent !== null && wl.gemini.percent !== undefined) ? wl.gemini.percent : "";
+      document.getElementById("editWeeklyGeminiReset").value = toDatetimeLocalValue(wl.gemini && wl.gemini.reset_at);
+      document.getElementById("editWeeklyClaudePct").value = (wl.claude && wl.claude.percent !== null && wl.claude.percent !== undefined) ? wl.claude.percent : "";
+      document.getElementById("editWeeklyClaudeReset").value = toDatetimeLocalValue(wl.claude && wl.claude.reset_at);
+      openModal("modalEdit");
+    }
+
+    async function submitEditProfile() {
+      const id = document.getElementById("editId").value;
+      const name = document.getElementById("editName").value.trim();
+      const email = document.getElementById("editEmail").value.trim();
+      const note = document.getElementById("editNote").value.trim();
+      const qRaw = document.getElementById("editQuota").value.trim();
+      const rRaw = document.getElementById("editReset").value.trim();
+      const wRaw = document.getElementById("editWeeklyReset").value.trim();
+      const wgPct = document.getElementById("editWeeklyGeminiPct").value.trim();
+      const wgRst = document.getElementById("editWeeklyGeminiReset").value.trim();
+      const wcPct = document.getElementById("editWeeklyClaudePct").value.trim();
+      const wcRst = document.getElementById("editWeeklyClaudeReset").value.trim();
+      const resetIso = rRaw ? new Date(rRaw).toISOString() : null;
+      const weeklyResetIso = wRaw ? new Date(wRaw).toISOString() : null;
+      const payload = {
+        name,
+        email,
+        note,
+        manual_weekly_reset_at: weeklyResetIso,
+        weekly_limits: {
+          gemini: (wgPct === "" && !wgRst) ? null : {
+            percent: wgPct === "" ? null : Number(wgPct),
+            reset_at: wgRst ? new Date(wgRst).toISOString() : null
+          },
+          claude: (wcPct === "" && !wcRst) ? null : {
+            percent: wcPct === "" ? null : Number(wcPct),
+            reset_at: wcRst ? new Date(wcRst).toISOString() : null
+          }
+        }
+      };
+      if (qRaw !== "" || rRaw !== "") {
+        payload.manual_quota_percent = qRaw === "" ? null : Number(qRaw);
+        payload.manual_reset_at = resetIso;
+      }
+      try {
+        const res = await api(`/api/profiles/${encodeURIComponent(id)}/update`, "POST", payload);
+        appState = res.state;
+        closeModal("modalEdit");
+        render();
+        showToast(t("toast_profile_updated"));
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    function openDeleteModal(encodedId) {
+      const id = decodeURIComponent(encodedId);
+      const p = appState.profiles.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("delId").value = p.id;
+      document.getElementById("delText").textContent = t("delete_confirm_text", { name: p.name });
+      document.getElementById("delFiles").checked = false;
+      openModal("modalDelete");
+    }
+
+    async function submitDeleteProfile() {
+      const id = document.getElementById("delId").value;
+      const delete_files = document.getElementById("delFiles").checked;
+      try {
+        const res = await api(`/api/profiles/${encodeURIComponent(id)}/delete`, "POST", { delete_files });
+        appState = res.state;
+        closeModal("modalDelete");
+        render();
+        showToast(t("toast_profile_deleted"));
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    function openSettingsModal() {
+      if (!appState) return;
+      document.getElementById("setExe").value = appState.settings.antigravity_exe || "";
+      document.getElementById("setExt").value = appState.settings.extensions_dir || "";
+      document.getElementById("setRoot").value = appState.settings.profiles_root || "";
+      const auto = document.getElementById("setAutostart");
+      auto.checked = !!appState.settings.autostart_enabled;
+      auto.disabled = appState.settings.tray_supported === false;
+      openModal("modalSettings");
+    }
+
+    async function submitSettings() {
+      try {
+        const res = await api("/api/settings", "POST", {
+          antigravity_exe: document.getElementById("setExe").value.trim(),
+          extensions_dir: document.getElementById("setExt").value.trim(),
+          profiles_root: document.getElementById("setRoot").value.trim(),
+          autostart: document.getElementById("setAutostart").checked
+        });
+        appState = res.state;
+        closeModal("modalSettings");
+        render();
+        showToast(t("toast_settings_saved"));
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    function prepareBackupProgressModal() {
+      pendingSwitch = null;
+      document.getElementById("switchTitle").textContent = t("backup_title_progress");
+      document.getElementById("switchConfirmText").style.display = "none";
+      document.getElementById("switchSteps").style.display = "none";
+      resetSwitchModalUi();
+      updateSwitchProgress({
+        mode: "indeterminate",
+        label: t("backup_preparing"),
+        pctText: "",
+        stats: "",
+        percent: null,
+        hint: true
+      });
+      const cancelBtn = document.getElementById("btnSwitchCancel");
+      cancelBtn.textContent = t("btn_please_wait");
+      cancelBtn.disabled = true;
+      document.getElementById("btnSwitchConfirm").style.display = "none";
+      openModal("modalSwitch");
+    }
+
+    function finishBackupSuccess(doneEvent) {
+      if (doneEvent.state) appState = doneEvent.state;
+      const meta = doneEvent.initial_backup || {};
+      switchProgressPercent = 100;
+      updateSwitchProgress({
+        mode: "done",
+        label: t("prog_done_label"),
+        pctText: fmtPercent(100),
+        stats: t("backup_stats_done", { files: formatInt(meta.file_count), bytes: formatBytes(meta.total_bytes) }),
+        percent: 100,
+        hint: false
+      });
+      document.getElementById("switchTitle").textContent = t("backup_title_done");
+      const summary = document.getElementById("switchSummary");
+      summary.textContent = t("backup_summary_done", { files: formatInt(meta.file_count), bytes: formatBytes(meta.total_bytes) });
+      summary.classList.add("show");
+      const cancelBtn = document.getElementById("btnSwitchCancel");
+      cancelBtn.textContent = t("btn_close");
+      cancelBtn.disabled = false;
+      showToast(t("toast_backup_done", { files: formatInt(meta.file_count) }));
+    }
+
+    async function runBackup() {
+      if (switchInProgress) return;
+      switchInProgress = true;
+      render();
+      prepareBackupProgressModal();
+      try {
+        const res = await fetch("/api/backup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/x-ndjson"
+          },
+          body: JSON.stringify({ stream: true })
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        const contentType = res.headers.get("Content-Type") || "";
+        if (contentType.includes("application/x-ndjson") && res.body) {
+          let doneEvent = null;
+          let errorEvent = null;
+          await consumeNdjsonResponse(res, (evt) => {
+            if (!evt || typeof evt !== "object") return;
+            if (evt.type === "progress") {
+              handleProgressEvent(evt);
+            } else if (evt.type === "error") {
+              errorEvent = evt;
+            } else if (evt.type === "done") {
+              doneEvent = evt;
+            }
+          });
+          if (errorEvent) throw new Error(errorEvent.error || t("err_backup_incomplete"));
+          if (!doneEvent || doneEvent.ok === false) {
+            throw new Error((doneEvent && doneEvent.error) || t("err_backup_stream"));
+          }
+          finishBackupSuccess(doneEvent);
+        } else {
+          const doneEvent = await res.json();
+          if (!doneEvent || doneEvent.ok === false) {
+            throw new Error((doneEvent && doneEvent.error) || t("err_backup_failed"));
+          }
+          finishBackupSuccess(doneEvent);
+        }
+      } catch (e) {
+        const message = (e && e.message) ? e.message : String(e);
+        showSwitchFailureUi(t("backup_title_failed"), message);
+        try {
+          appState = await api("/api/state");
+        } catch (_) {}
+      } finally {
+        switchInProgress = false;
+        render();
+      }
+    }
+
+    // Close open modals on Escape or backdrop click (unless a switch/backup is active).
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || switchInProgress) return;
+      document.querySelectorAll(".modal-backdrop.open").forEach(el => {
+        if (el.id === "modalSwitch") {
+          cancelSwitchModal();
+        } else {
+          el.classList.remove("open");
+        }
+      });
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target !== backdrop || switchInProgress) return;
+        if (backdrop.id === "modalSwitch") {
+          cancelSwitchModal();
+        } else {
+          backdrop.classList.remove("open");
+        }
+      });
+    });
+
+    loadViewMode();
+    initNotifications();
+    applyStaticTranslations();
+    loadInitial();
+  </script>
+</body>
+</html>

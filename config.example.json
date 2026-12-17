@@ -1,0 +1,25 @@
+{
+  "antigravity_exe": "%LOCALAPPDATA%\\Programs\\Antigravity\\Antigravity.exe",
+  "extensions_dir": "%USERPROFILE%\\.antigravity\\extensions",
+  "profiles_root": "%LOCALAPPDATA%\\AntigravityProfiles",
+  "active_profile_id": "default",
+  "initial_backup": {
+    "verified": false,
+    "timestamp": null,
+    "path": "%LOCALAPPDATA%\\AntigravityProfiles\\_initial_backup",
+    "file_count": 0,
+    "total_bytes": 0
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "name": "Primary Account",
+      "email": "example@gmail.com",
+      "note": "Default Antigravity Desktop profile",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "manual_quota_percent": null,
+      "manual_reset_at": null,
+      "last_opened_at": null
+    }
+  ]
+}

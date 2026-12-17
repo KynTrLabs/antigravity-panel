@@ -56,7 +56,7 @@ No `pip install` or virtual environment is required.
 
 1. **Clone or download** this repository:
    ```powershell
-   git clone https://github.com/KynTr4/antigravity-panel.git
+   git clone https://github.com/KynTrLabs/antigravity-panel.git
    cd antigravity-panel
    ```
 

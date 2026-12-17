@@ -56,7 +56,7 @@ Herhangi bir `pip install` veya sanal ortam gerekmez.
 
 1. **Repoyu klonlayın veya indirin**:
    ```powershell
-   git clone https://github.com/KynTr4/antigravity-panel.git
+   git clone https://github.com/KynTrLabs/antigravity-panel.git
    cd antigravity-panel
    ```
 

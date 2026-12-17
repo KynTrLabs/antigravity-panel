@@ -128,4 +128,4 @@ Antigravity Panel, kişisel iş akışını kolaylaştırmak için geliştirilmi
 
 ## Lisans
 
-[MIT Lisansı](LICENSE) ile lisanslanmıştır. Telif Hakkı (c) 2026 KynTr4.
+[MIT Lisansı](LICENSE) ile lisanslanmıştır. Telif Hakkı (c) 2026 **KynTrLabs** (`KynTr4`).

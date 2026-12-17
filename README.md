@@ -133,4 +133,4 @@ Antigravity Panel is an **independent, open-source local utility** created for p
 
 ## License
 
-Released under the [MIT License](LICENSE). Copyright (c) 2026 KynTr4.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 **KynTrLabs** (`KynTr4`).
